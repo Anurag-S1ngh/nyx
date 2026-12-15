@@ -15,7 +15,9 @@ import { eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/libsql/migrator";
 
 import {
+	askAboutTryOn,
 	deletePersonData,
+	getFitReport,
 	getTryOn,
 	type PipelineDeps,
 	PipelineError,
@@ -199,6 +201,26 @@ describe("try-on pipeline", () => {
 			(await startTryOn(deps, { personPhotoId: p.id, garmentId: "local" })).id,
 		);
 		expect(done.status).toBe("success");
+	});
+
+	test("the fit report is made once, stored, and answers follow-ups", async () => {
+		const p = await photo();
+		const done = await settle(
+			(await startTryOn(deps, { personPhotoId: p.id, garmentId: "blazer" })).id,
+		);
+		const reportDeps = { ...deps, vision: { mode: "mock" as const } };
+		const report = await getFitReport(reportDeps, done.id);
+		expect(report.trust).toBe(true);
+		expect(report.source).toBe("mock");
+		const [row] = await deps.db
+			.select()
+			.from(tryOns)
+			.where(eq(tryOns.id, done.id));
+		expect(row?.fitObservation?.source).toBe("mock");
+		expect(
+			(await askAboutTryOn(reportDeps, done.id, "where do the sleeves end"))
+				.answer,
+		).toContain("sleeves");
 	});
 
 	test("deleting removes the photo and results, leaves the ledger, and blocks reuse", async () => {

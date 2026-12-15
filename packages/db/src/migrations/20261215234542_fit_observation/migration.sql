@@ -1,0 +1,1 @@
+ALTER TABLE `try_ons` ADD `fit_observation` text;

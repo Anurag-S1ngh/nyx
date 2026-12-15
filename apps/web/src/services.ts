@@ -1,5 +1,6 @@
 import { join } from "node:path";
 
+import type { VisionConfig } from "@nyx/api/fit-report";
 import { createClothsy } from "@nyx/clothsy";
 import { createDb } from "@nyx/db";
 
@@ -18,3 +19,13 @@ export const clothsy = createClothsy({
 export const storageDir = join(process.cwd(), ".storage");
 
 export const publicDir = join(process.cwd(), "public");
+
+export const vision: VisionConfig =
+	ENV.VISION_MODE === "live"
+		? {
+				mode: "live",
+				apiKey: ENV.VISION_API_KEY ?? "",
+				baseUrl: ENV.VISION_BASE_URL,
+				model: ENV.VISION_MODEL,
+			}
+		: { mode: "mock" };

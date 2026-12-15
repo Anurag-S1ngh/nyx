@@ -14,18 +14,19 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 import {
 	checkCredits,
+	getFitReport,
 	getTryOn,
 	PipelineError,
 	recordConsent,
 	savePersonPhoto,
 	startTryOn,
 } from "@nyx/api/tryon";
-import { garments } from "@nyx/db/schema/index";
+import { garments, tryOns } from "@nyx/db/schema/index";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 
 import { ENV } from "../src/env";
-import { clothsy, db, publicDir, storageDir } from "../src/services";
+import { clothsy, db, publicDir, storageDir, vision } from "../src/services";
 
 const deps = {
 	db,
@@ -121,8 +122,42 @@ async function test(photos: string[], confirmed: boolean) {
 	console.log("Mark the good ones test_status='ok'.");
 }
 
+/**
+ * Fit-report evaluation: describe every finished try-on with the configured
+ * vision model and print the report beside its image, for a person to rate.
+ */
+async function report() {
+	const done = await db
+		.select()
+		.from(tryOns)
+		.where(eq(tryOns.status, "success"));
+	console.log(
+		`${done.length} finished try-ons. Vision: ${ENV.VISION_MODE} (${ENV.VISION_MODEL}).\n`,
+	);
+	for (const row of done) {
+		if (!row.resultPath) continue;
+		try {
+			const r = await getFitReport(
+				{ db, storageDir, publicDir, vision },
+				row.id,
+			);
+			console.log(`## ${row.garmentId}  .storage/${row.resultPath}`);
+			console.log(`trust: ${r.trust}  source: ${r.source}`);
+			console.log(`${r.summary}\n`);
+		} catch (error) {
+			console.log(
+				`## ${row.garmentId}  error: ${error instanceof Error ? error.message : error}\n`,
+			);
+		}
+	}
+	console.log(
+		"Rate each: is every sentence true of the image? Note any claim that isn't visible.",
+	);
+}
+
 const [command, ...args] = process.argv.slice(2);
 if (command === "seed" && args[0]) await seed(args[0]);
+else if (command === "report") await report();
 else if (command === "test" && args.some((a) => !a.startsWith("--"))) {
 	await test(
 		args.filter((a) => !a.startsWith("--")),
@@ -130,5 +165,5 @@ else if (command === "test" && args.some((a) => !a.startsWith("--"))) {
 	);
 } else
 	console.log(
-		"Usage: bun run garments seed <file.json> | test <photo.jpg>... [--yes]",
+		"Usage: bun run garments seed <file.json> | test <photo.jpg>... [--yes] | report",
 	);

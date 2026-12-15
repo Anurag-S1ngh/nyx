@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { CaptureStep } from "@/components/nyx/capture-step";
 import { CatalogStep, type Garment } from "@/components/nyx/catalog-step";
 import { ConsentStep } from "@/components/nyx/consent-step";
+import { FitReport } from "@/components/nyx/fit-report";
 import { TryOnView } from "@/components/nyx/try-on-view";
 import { errorInfo } from "@/lib/errors";
 import { say } from "@/lib/speech";
@@ -135,12 +136,13 @@ export default function Home() {
 				onNewPhoto={newPhoto}
 				onDone={(row) => {
 					setTriedIds((s) => new Set(s).add(row.garmentId));
-					say(
-						"Your try-on is ready. This is an AI-made preview, so the real fit may differ.",
-						{ interrupt: false },
-					);
+					say("Your try-on is ready. This is an AI-made preview.", {
+						interrupt: false,
+					});
 				}}
-			/>
+			>
+				{(row) => <FitReport tryOnId={row.id} garment={garment} />}
+			</TryOnView>
 		);
 	}
 

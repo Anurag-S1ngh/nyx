@@ -3,26 +3,45 @@
 	"ui": "tui",
 	"tasks": {
 		"build": {
-			"dependsOn": ["^build"],
-			"inputs": ["$TURBO_DEFAULT$", ".env*"],
-			"outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+			"dependsOn": [
+				"^build"
+			],
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				".env*"
+			],
+			"outputs": [
+				"dist/**",
+				".next/**",
+				"!.next/cache/**"
+			]
 		},
 		"lint": {
-			"dependsOn": ["^lint"]
+			"dependsOn": [
+				"^lint"
+			]
 		},
 		"check-types": {
-			"dependsOn": ["^check-types"],
-			"outputs": ["dist/**"]
+			"dependsOn": [
+				"^check-types"
+			],
+			"outputs": [
+				"dist/**"
+			]
 		},
 		"dev": {
 			"cache": false,
 			"persistent": true
 		},
 		"start": {
-			"dependsOn": ["build"],
+			"dependsOn": [
+				"build"
+			],
 			"cache": false,
 			"persistent": true,
-			"passThroughEnv": ["*"]
+			"passThroughEnv": [
+				"*"
+			]
 		},
 		"db:push": {
 			"cache": false,
@@ -41,7 +60,9 @@
 			"persistent": true
 		},
 		"test": {
-			"dependsOn": ["^check-types"],
+			"dependsOn": [
+				"^check-types"
+			],
 			"outputs": []
 		}
 	},
@@ -57,7 +78,15 @@
 		"VERCEL_ENV",
 		"VERCEL_PROJECT_PRODUCTION_URL",
 		"VERCEL_URL",
+		"VISION_API_KEY",
+		"VISION_BASE_URL",
+		"VISION_MODE",
+		"VISION_MODEL",
 		"_VARLOCK_ENV_KEY"
 	],
-	"globalDependencies": [".env*", "apps/*/.env*", "packages/*/.env*"]
+	"globalDependencies": [
+		".env*",
+		"apps/*/.env*",
+		"packages/*/.env*"
+	]
 }

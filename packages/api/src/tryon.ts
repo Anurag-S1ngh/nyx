@@ -20,6 +20,14 @@ import {
 } from "@nyx/db/schema/index";
 import { and, eq, isNull, ne } from "drizzle-orm";
 
+import {
+	answerQuestion,
+	composeReport,
+	FitObservation,
+	observeFit,
+	type VisionConfig,
+} from "./fit-report";
+
 export type PipelineDeps = {
 	db: Database;
 	clothsy: Clothsy;
@@ -61,6 +69,8 @@ const MESSAGES: Record<string, string> = {
 	CONSENT_REVOKED: "You withdrew your agreement, so this photo can't be used.",
 	NOT_FOUND: "We couldn't find that. Please start again.",
 	FAILED: "That try-on didn't finish. You weren't charged. Please try again.",
+	REPORT_FAILED:
+		"I couldn't describe this try-on just now. The picture is ready; try asking again in a moment.",
 };
 const FALLBACK_MESSAGE =
 	"Something went wrong on our side. Please try again in a moment.";
@@ -484,4 +494,101 @@ export async function deletePersonData(
 	if (!stillUsed && photo.storagePath)
 		await rm(join(deps.storageDir, photo.storagePath), { force: true });
 	return { deleted: rows.length };
+}
+
+export type ReportDeps = Pick<
+	PipelineDeps,
+	"db" | "storageDir" | "publicDir"
+> & { vision: VisionConfig };
+
+async function garmentImageBytes(
+	deps: Pick<PipelineDeps, "publicDir">,
+	imageUrl: string,
+) {
+	if (imageUrl.startsWith("https://")) {
+		const response = await fetch(imageUrl);
+		if (!response.ok)
+			throw new Error(`Garment image returned ${response.status}.`);
+		return new Uint8Array(await response.arrayBuffer());
+	}
+	const path = join(deps.publicDir, imageUrl);
+	if (!path.startsWith(join(deps.publicDir, "/")))
+		throw new PipelineError("NOT_FOUND", messageFor("NOT_FOUND"));
+	return new Uint8Array(await readFile(path));
+}
+
+/** The try-on's observation, asking the vision model once and storing the answer. */
+async function observation(deps: ReportDeps, tryOnId: string) {
+	const row = await one(
+		deps.db.select().from(tryOns).where(eq(tryOns.id, tryOnId)),
+	);
+	if (row?.status !== "success" || !row.resultPath)
+		throw new PipelineError("NOT_FOUND", messageFor("NOT_FOUND"));
+	const garment = await one(
+		deps.db.select().from(garments).where(eq(garments.id, row.garmentId)),
+	);
+	if (!garment) throw new PipelineError("NOT_FOUND", messageFor("NOT_FOUND"));
+
+	if (row.fitObservation) {
+		return {
+			row,
+			garment,
+			source: row.fitObservation.source,
+			observation: FitObservation.parse(row.fitObservation.observation),
+		};
+	}
+
+	let obs: FitObservation;
+	try {
+		// Mock mode never looks at the images.
+		const empty = new Uint8Array();
+		const live = deps.vision.mode === "live";
+		const product = live
+			? await garmentImageBytes(deps, garment.imageUrl)
+			: empty;
+		const result = live
+			? new Uint8Array(await readFile(join(deps.storageDir, row.resultPath)))
+			: empty;
+		obs = await observeFit(deps.vision, {
+			garmentTitle: garment.title,
+			product: { bytes: product, type: sniffType(product) ?? "image/jpeg" },
+			result: { bytes: result, type: sniffType(result) ?? "image/jpeg" },
+			fitNotes: garment.fitNotes,
+		});
+	} catch (error) {
+		console.error("Fit report failed:", error);
+		throw new PipelineError("REPORT_FAILED", messageFor("REPORT_FAILED"));
+	}
+	const source =
+		deps.vision.mode === "live" ? ("model" as const) : ("mock" as const);
+	await deps.db
+		.update(tryOns)
+		.set({
+			fitObservation: {
+				source,
+				model: deps.vision.mode === "live" ? deps.vision.model : undefined,
+				observation: obs,
+			},
+		})
+		.where(eq(tryOns.id, row.id));
+	return { row, garment, source, observation: obs };
+}
+
+export async function getFitReport(deps: ReportDeps, tryOnId: string) {
+	const {
+		garment,
+		source,
+		observation: obs,
+	} = await observation(deps, tryOnId);
+	return { ...composeReport(obs, garment.title), source };
+}
+
+/** Follow-up questions are answered from the stored observation: no new try-on, no new image. */
+export async function askAboutTryOn(
+	deps: ReportDeps,
+	tryOnId: string,
+	question: string,
+) {
+	const { garment, observation: obs } = await observation(deps, tryOnId);
+	return { answer: answerQuestion(obs, garment, question) };
 }

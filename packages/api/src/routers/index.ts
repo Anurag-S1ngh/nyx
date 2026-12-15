@@ -8,7 +8,9 @@ import { z } from "zod";
 
 import { publicProcedure } from "../index";
 import {
+	askAboutTryOn,
 	deletePersonData,
+	getFitReport,
 	getTryOn,
 	PipelineError,
 	recordConsent,
@@ -158,6 +160,25 @@ export const appRouter = {
 		)
 		.handler(({ context, input }) =>
 			run(async () => view(await startTryOn(context, input))),
+		),
+
+	/** The spoken fit report for a finished try-on. Asks the vision model once, then cached. */
+	fitReport: publicProcedure
+		.input(z.object({ tryOnId: z.string().uuid() }))
+		.handler(({ context, input }) =>
+			run(() => getFitReport(context, input.tryOnId)),
+		),
+
+	/** Answer a follow-up question from the stored report. Costs no credits. */
+	askAboutTryOn: publicProcedure
+		.input(
+			z.object({
+				tryOnId: z.string().uuid(),
+				question: z.string().min(1).max(300),
+			}),
+		)
+		.handler(({ context, input }) =>
+			run(() => askAboutTryOn(context, input.tryOnId, input.question)),
 		),
 
 	/** Poll every 2.5 s until status is success, failed or error. */
