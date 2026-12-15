@@ -6,7 +6,7 @@
  * or charge a second try-on.
  */
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { type Clothsy, ClothsyError, RateLimitError } from "@nyx/clothsy";
@@ -18,7 +18,7 @@ import {
 	personPhotos,
 	tryOns,
 } from "@nyx/db/schema/index";
-import { eq } from "drizzle-orm";
+import { and, eq, isNull, ne } from "drizzle-orm";
 
 export type PipelineDeps = {
 	db: Database;
@@ -408,4 +408,80 @@ export async function readResult(
 		await readFile(join(deps.storageDir, row.resultPath)),
 	);
 	return { bytes, type: sniffType(bytes) ?? "image/jpeg" };
+}
+
+/**
+ * Delete a person's photo and every try-on made from it, and withdraw their
+ * consent. Credit ledger rows stay (they record what was spent) but lose
+ * their image and leave the cache. Sample-model sessions only withdraw the
+ * session's consent: the sample is no one's personal data, and its cached
+ * try-ons are shared.
+ */
+export async function deletePersonData(
+	deps: Pick<PipelineDeps, "db" | "storageDir">,
+	input: { personPhotoId?: string; consentId?: string },
+) {
+	const photo = input.personPhotoId
+		? await one(
+				deps.db
+					.select()
+					.from(personPhotos)
+					.where(eq(personPhotos.id, input.personPhotoId)),
+			)
+		: undefined;
+	const consentId = photo?.consentId ?? input.consentId;
+	if (!consentId) throw new PipelineError("NOT_FOUND", messageFor("NOT_FOUND"));
+	const consent = await one(
+		deps.db.select().from(consents).where(eq(consents.id, consentId)),
+	);
+	if (!consent) throw new PipelineError("NOT_FOUND", messageFor("NOT_FOUND"));
+
+	const now = new Date();
+	await deps.db
+		.update(consents)
+		.set({ revokedAt: consent.revokedAt ?? now })
+		.where(eq(consents.id, consentId));
+	if (
+		!photo ||
+		photo.deletedAt ||
+		consent.statementVersion.startsWith("sample")
+	)
+		return { deleted: 0 };
+
+	const rows = await deps.db
+		.select()
+		.from(tryOns)
+		.where(eq(tryOns.personPhotoId, photo.id));
+	for (const row of rows) {
+		if (row.resultPath)
+			await rm(join(deps.storageDir, row.resultPath), { force: true });
+		await deps.db
+			.update(tryOns)
+			.set({
+				resultPath: null,
+				idempotencyKey: `${row.idempotencyKey}-deleted-${row.id}`,
+			})
+			.where(eq(tryOns.id, row.id));
+	}
+	await deps.db
+		.update(personPhotos)
+		.set({ deletedAt: now, clothsyImageId: null, storagePath: null })
+		.where(eq(personPhotos.id, photo.id));
+
+	// The stored file is shared by identical uploads; remove it once nobody uses it.
+	const stillUsed = await one(
+		deps.db
+			.select({ id: personPhotos.id })
+			.from(personPhotos)
+			.where(
+				and(
+					eq(personPhotos.sha256, photo.sha256),
+					isNull(personPhotos.deletedAt),
+					ne(personPhotos.id, photo.id),
+				),
+			),
+	);
+	if (!stillUsed && photo.storagePath)
+		await rm(join(deps.storageDir, photo.storagePath), { force: true });
+	return { deleted: rows.length };
 }

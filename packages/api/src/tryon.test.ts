@@ -15,6 +15,7 @@ import { eq } from "drizzle-orm";
 import { migrate } from "drizzle-orm/libsql/migrator";
 
 import {
+	deletePersonData,
 	getTryOn,
 	type PipelineDeps,
 	PipelineError,
@@ -198,6 +199,28 @@ describe("try-on pipeline", () => {
 			(await startTryOn(deps, { personPhotoId: p.id, garmentId: "local" })).id,
 		);
 		expect(done.status).toBe("success");
+	});
+
+	test("deleting removes the photo and results, leaves the ledger, and blocks reuse", async () => {
+		const p = await photo();
+		const done = await settle(
+			(await startTryOn(deps, { personPhotoId: p.id, garmentId: "blazer" })).id,
+		);
+		expect(await readResult(deps, done.id)).not.toBeNull();
+
+		expect(await deletePersonData(deps, { personPhotoId: p.id })).toEqual({
+			deleted: 1,
+		});
+		expect(await readResult(deps, done.id)).toBeNull();
+		expect(await deps.db.select().from(tryOns)).toHaveLength(1);
+		expect(
+			await codeOf(
+				startTryOn(deps, { personPhotoId: p.id, garmentId: "blazer" }),
+			),
+		).toBe("NOT_FOUND");
+		expect(
+			await Bun.file(join(deps.storageDir, p.storagePath ?? "")).exists(),
+		).toBe(false);
 	});
 
 	test("non-images are rejected before anything is uploaded", async () => {

@@ -16,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "nyx",
-	description: "nyx",
+	title: "Nyx: the fitting room you can hear",
+	description:
+		"Virtual try-on for blind and low-vision shoppers. Nyx tells you how a garment fits, and when not to trust the picture.",
 };
 
 export default function RootLayout({
@@ -31,10 +32,29 @@ export default function RootLayout({
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
 				<Providers>
-					<div className="grid h-svh grid-rows-[auto_1fr]">
+					<a
+						href="#main"
+						className="focus:bg-background sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:p-3"
+					>
+						Skip to content
+					</a>
+					<div className="grid min-h-svh grid-rows-[auto_1fr]">
 						<Header />
-						{children}
+						<main
+							id="main"
+							tabIndex={-1}
+							className="mx-auto w-full max-w-3xl px-4 py-8 text-lg outline-none"
+						>
+							{children}
+						</main>
 					</div>
+					{/* Spoken messages land here when "Nyx voice" is off. */}
+					<div
+						id="nyx-live"
+						aria-live="polite"
+						aria-atomic="true"
+						className="sr-only"
+					/>
 				</Providers>
 			</body>
 		</html>

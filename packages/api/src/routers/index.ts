@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 import { garments } from "@nyx/db/schema/index";
 import { ORPCError, type RouterClient } from "@orpc/server";
 import { eq } from "drizzle-orm";
@@ -5,6 +8,7 @@ import { z } from "zod";
 
 import { publicProcedure } from "../index";
 import {
+	deletePersonData,
 	getTryOn,
 	PipelineError,
 	recordConsent,
@@ -109,6 +113,40 @@ export const appRouter = {
 				});
 				return { personPhotoId: row.id };
 			}),
+		),
+
+	/**
+	 * The synthetic sample model (no real person). Its try-ons are cached by
+	 * photo, so once pre-rendered they cost nothing: this is the judges' replay mode.
+	 */
+	sampleModel: publicProcedure.handler(({ context }) =>
+		run(async () => {
+			const consent = await recordConsent(context, {
+				method: "typed",
+				statement: "Sample model: an AI-generated photo of no real person.",
+				statementVersion: "sample-v1",
+			});
+			const bytes = new Uint8Array(
+				await readFile(join(context.publicDir, "samples/model-a.jpg")),
+			);
+			const row = await savePersonPhoto(context, {
+				consentId: consent.id,
+				bytes,
+			});
+			return { personPhotoId: row.id, previewUrl: "/samples/model-a.jpg" };
+		}),
+	),
+
+	/** Delete a photo and its try-ons, and withdraw consent. */
+	deleteMyData: publicProcedure
+		.input(
+			z.object({
+				personPhotoId: z.string().uuid().optional(),
+				consentId: z.string().uuid().optional(),
+			}),
+		)
+		.handler(({ context, input }) =>
+			run(() => deletePersonData(context, input)),
 		),
 
 	startTryOn: publicProcedure

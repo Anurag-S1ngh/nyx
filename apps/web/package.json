@@ -12,6 +12,7 @@
 	},
 	"dependencies": {
 		"@libsql/client": "catalog:",
+		"@mediapipe/tasks-vision": "^1.4.0",
 		"@nyx/api": "workspace:*",
 		"@nyx/clothsy": "workspace:*",
 		"@nyx/db": "workspace:*",
