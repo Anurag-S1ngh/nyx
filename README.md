@@ -96,7 +96,7 @@ Garment catalog (run from `apps/web`; see `garments.example.json`):
 
 ```bash
 bun run garments seed garments.json        # load or update garments
-bun run garments test me.jpg --yes         # try every untested garment on each photo (1 credit each in live mode)
+bun run garments test test-models/model-a.jpg --yes   # try every untested garment on each photo (1 credit each in live mode)
 ```
 
 Try-on flow (oRPC): `recordConsent` → `uploadPhoto` → `startTryOn` → poll `getTryOn` every 2.5 s → show `resultUrl` (served from `/api/results/<id>`). Photos and results live in `apps/web/.storage/` (git-ignored).

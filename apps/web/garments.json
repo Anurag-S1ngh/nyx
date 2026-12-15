@@ -20,13 +20,13 @@
 		"description": "Button-down collar, buttons all the way down the front."
 	},
 	{
-		"id": "sage-linen-midi-dress",
-		"title": "Sage green linen midi dress",
-		"imageUrl": "/garments/sage-linen-midi-dress.jpg",
+		"id": "sage-linen-dress",
+		"title": "Sage green linen dress",
+		"imageUrl": "/garments/sage-linen-dress.jpg",
 		"priceCents": 8900,
 		"currency": "USD",
 		"fabric": "Linen. Light and cool, creases easily.",
-		"fitNotes": "Sleeveless with a round neckline. Relaxed through the body, the skirt flares gently and is cut to end at mid-calf.",
+		"fitNotes": "Sleeveless with a round neckline. Relaxed through the body, the skirt flares gently and is cut to end at the knee.",
 		"description": "Pull-on dress with no fastenings."
 	},
 	{
