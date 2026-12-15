@@ -114,7 +114,11 @@ export const tryOns = sqliteTable(
 		/** Our copy of the result; Clothsy's resultUrl dies after 24 hours. */
 		resultPath: text("result_path"),
 		/** Vision-model observation of the result (JSON), made on first request. */
-		fitObservation: text("fit_observation", { mode: "json" }).$type<{ source: "mock" | "model"; model?: string; observation: unknown }>(),
+		fitObservation: text("fit_observation", { mode: "json" }).$type<{
+			source: "mock" | "model";
+			model?: string;
+			observation: unknown;
+		}>(),
 		startedAt: integer("started_at", { mode: "timestamp_ms" }),
 		completedAt: integer("completed_at", { mode: "timestamp_ms" }),
 		latencyMs: integer("latency_ms"),
