@@ -15,8 +15,8 @@ export const clothsy = createClothsy({
 	mock: { latencyMs: ENV.CLOTHSY_MOCK_LATENCY_MS },
 });
 
-// shortcut: local disk, which is wiped on Vercel; move to R2/S3 before deploying (Phase 5).
-export const storageDir = join(process.cwd(), ".storage");
+// Local disk: deploy on a host with a persistent volume (see Dockerfile), not a serverless platform.
+export const storageDir = ENV.STORAGE_DIR || join(process.cwd(), ".storage");
 
 export const publicDir = join(process.cwd(), "public");
 

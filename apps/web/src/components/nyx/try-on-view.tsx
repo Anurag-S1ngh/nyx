@@ -21,6 +21,8 @@ type Props = {
 };
 
 const POLL_MS = 2500;
+const SLOW_MS = 60_000;
+const GIVE_UP_MS = 180_000;
 
 export function TryOnView({
 	personPhotoId,
@@ -35,6 +37,7 @@ export function TryOnView({
 		null,
 	);
 	const [attempt, setAttempt] = useState(0);
+	const [slow, setSlow] = useState(false);
 	const headingRef = useRef<HTMLHeadingElement>(null);
 	const onDoneRef = useRef(onDone);
 	onDoneRef.current = onDone;
@@ -50,6 +53,9 @@ export function TryOnView({
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		setError(null);
 		setTryOn(null);
+		setSlow(false);
+		const startedAt = Date.now();
+		let saidSlow = false;
 
 		const fail = (e: unknown) => {
 			if (stopped) return;
@@ -68,9 +74,22 @@ export function TryOnView({
 				const row = await client.getTryOn({ id });
 				if (stopped) return;
 				setTryOn(row);
-				if (row.status === "pending")
-					timer = setTimeout(() => poll(id), POLL_MS);
-				else settle(row);
+				if (row.status !== "pending") return settle(row);
+				const waited = Date.now() - startedAt;
+				if (waited > GIVE_UP_MS) {
+					// It may still finish: "Try again" picks the same try-on back up, never a new charge.
+					const message =
+						"This is taking much longer than usual, so I've stopped waiting. Press Try again to check on it.";
+					setError({ code: "TIMEOUT", message });
+					say(message);
+					return;
+				}
+				if (waited > SLOW_MS && !saidSlow) {
+					saidSlow = true;
+					setSlow(true);
+					say("This is taking longer than usual. Still working on it.");
+				}
+				timer = setTimeout(() => poll(id), POLL_MS);
 			} catch (e) {
 				fail(e);
 			}
@@ -142,7 +161,9 @@ export function TryOnView({
 						Making your try-on. This takes about half a minute.
 					</p>
 					<p className="text-base">
-						You can keep using the page while you wait.
+						{slow
+							? "It's taking longer than usual. Still working on it."
+							: "You can keep using the page while you wait."}
 					</p>
 				</div>
 			)}

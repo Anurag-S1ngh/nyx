@@ -22,7 +22,12 @@ type Props = {
 	onTry: (garment: Garment) => void;
 	onNewPhoto: () => void;
 	triedIds: Set<string>;
+	/** New try-ons are paused (credit floor reached). Cached ones still work. */
+	paused: boolean;
 };
+
+const PAUSED =
+	"New try-ons are paused right now. You can still open the ones already made, including everything on the sample model.";
 
 export function CatalogStep({
 	garments,
@@ -30,6 +35,7 @@ export function CatalogStep({
 	onTry,
 	onNewPhoto,
 	triedIds,
+	paused,
 }: Props) {
 	const headingRef = useRef<HTMLHeadingElement>(null);
 	const spoken = useRef(false);
@@ -43,9 +49,9 @@ export function CatalogStep({
 		spoken.current = true;
 		const names = garments.map((g, i) => `${i + 1}, ${g.title}`).join(". ");
 		say(
-			`There are ${garments.length} things to try on. ${names}. Press Tab to move through them. Each one has a Try on button.`,
+			`${paused ? `${PAUSED} ` : ""}There are ${garments.length} things to try on. ${names}. Press Tab to move through them. Each one has a Try on button.`,
 		);
-	}, [garments]);
+	}, [garments, paused]);
 
 	return (
 		<section aria-labelledby="catalog-heading" className="grid gap-6">
@@ -67,6 +73,7 @@ export function CatalogStep({
 				</Button>
 			</div>
 
+			{paused && <p className="border-l-4 border-amber-500 pl-3">{PAUSED}</p>}
 			{loading && <p>Loading the catalog…</p>}
 			{garments?.length === 0 && (
 				<p>Nothing is available to try on right now.</p>

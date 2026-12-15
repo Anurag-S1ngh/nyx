@@ -36,6 +36,7 @@ export default function Home() {
 	const [uploading, setUploading] = useState(false);
 	const [photoError, setPhotoError] = useState<string | null>(null);
 	const garments = useQuery(orpc.garments.queryOptions());
+	const status = useQuery(orpc.clothsyStatus.queryOptions());
 
 	useEffect(() => setSession(readSession()), []);
 
@@ -165,6 +166,7 @@ export default function Home() {
 			garments={garments.data}
 			loading={garments.isLoading}
 			triedIds={new Set(tried.keys())}
+			paused={status.data?.canStartTryOn === false}
 			onNewPhoto={newPhoto}
 			onTry={(g) => {
 				setGarment(g);

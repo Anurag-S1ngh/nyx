@@ -10,6 +10,7 @@ export async function createContext(_req: NextRequest): Promise<ApiContext> {
 		clothsy,
 		clothsyMode: ENV.CLOTHSY_MODE,
 		creditFloor: ENV.CLOTHSY_CREDIT_FLOOR,
+		perPersonLimit: ENV.CLOTHSY_TRYONS_PER_PERSON,
 		storageDir,
 		publicDir,
 		vision,

@@ -18,7 +18,7 @@ import {
 	personPhotos,
 	tryOns,
 } from "@nyx/db/schema/index";
-import { and, eq, isNull, ne } from "drizzle-orm";
+import { and, count, eq, inArray, isNull, ne } from "drizzle-orm";
 
 import {
 	answerQuestion,
@@ -37,6 +37,8 @@ export type PipelineDeps = {
 	publicDir: string;
 	/** Refuse new try-ons once the balance is at or below this. */
 	creditFloor: number;
+	/** Most new (charged) try-ons one consent may start. Cached ones don't count. Default: no cap. */
+	perPersonLimit?: number;
 };
 
 export type TryOnRow = typeof tryOns.$inferSelect;
@@ -64,6 +66,8 @@ const MESSAGES: Record<string, string> = {
 		"That file isn't a photo we can use. Please use a JPEG or PNG.",
 	INSUFFICIENT_CREDITS: "Try-ons are paused right now. Please come back later.",
 	CREDIT_FLOOR: "Try-ons are paused right now. Please come back later.",
+	PER_PERSON_LIMIT:
+		"You've used all your try-ons for this session. You can still listen to, ask about and compare the ones you've made.",
 	RATE_LIMITED: "Lots of try-ons are running. Yours will start in a moment.",
 	CONSENT_REQUIRED: "We need your agreement before we can use your photo.",
 	CONSENT_REVOKED: "You withdrew your agreement, so this photo can't be used.",
@@ -238,6 +242,24 @@ async function garmentSource(deps: PipelineDeps, imageUrl: string) {
 	return { imageId: uploaded.id };
 }
 
+/** Each consent may start a limited number of new try-ons, so one visitor can't spend the reserve. */
+async function checkPerPersonLimit(deps: PipelineDeps, consentId: string) {
+	if (deps.perPersonLimit == null) return;
+	const [used] = await deps.db
+		.select({ n: count() })
+		.from(tryOns)
+		.innerJoin(personPhotos, eq(tryOns.personPhotoId, personPhotos.id))
+		.where(
+			and(
+				eq(personPhotos.consentId, consentId),
+				inArray(tryOns.status, ["pending", "success"]),
+			),
+		);
+	if ((used?.n ?? 0) >= deps.perPersonLimit) {
+		throw new PipelineError("PER_PERSON_LIMIT", messageFor("PER_PERSON_LIMIT"));
+	}
+}
+
 /** Read the balance (free), record it, and refuse when at or below the floor. */
 export async function checkCredits(deps: PipelineDeps) {
 	const credits = await deps.clothsy.account.credits().catch(toPipelineError);
@@ -284,6 +306,7 @@ export async function startTryOn(
 	// Started already, or finished: return it. Pending ones are advanced by getTryOn.
 	if (row && (row.status === "pending" || row.status === "success")) return row;
 
+	await checkPerPersonLimit(deps, photo.consentId);
 	await checkCredits(deps);
 
 	// Clothsy replays a failed try-on for a reused key, so move the failed row

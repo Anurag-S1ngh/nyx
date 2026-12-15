@@ -528,7 +528,11 @@ export function answerQuestion(
 					: cant("the colour well");
 		return `The shop calls it ${garment.title}. ${seen}`;
 	}
-	if (has(/fabric|material|feel|soft|warm|stretch|itch|cotton|wool|linen/)) {
+	if (
+		has(
+			/fabric|material|made (of|from)|feel|soft|warm|stretch|itch|cotton|wool|linen/,
+		)
+	) {
 		return garment.fabric
 			? `The shop says: ${garment.fabric}`
 			: "The shop doesn't say what it's made of.";

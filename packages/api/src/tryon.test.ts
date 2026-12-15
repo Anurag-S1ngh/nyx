@@ -223,6 +223,23 @@ describe("try-on pipeline", () => {
 		).toContain("sleeves");
 	});
 
+	test("each consent may start only so many new try-ons; cached ones are free", async () => {
+		deps.perPersonLimit = 1;
+		const p = await photo();
+		await settle(
+			(await startTryOn(deps, { personPhotoId: p.id, garmentId: "blazer" })).id,
+		);
+		expect(
+			(await startTryOn(deps, { personPhotoId: p.id, garmentId: "blazer" }))
+				.status,
+		).toBe("success");
+		expect(
+			await codeOf(
+				startTryOn(deps, { personPhotoId: p.id, garmentId: "local" }),
+			),
+		).toBe("PER_PERSON_LIMIT");
+	});
+
 	test("deleting removes the photo and results, leaves the ledger, and blocks reuse", async () => {
 		const p = await photo();
 		const done = await settle(

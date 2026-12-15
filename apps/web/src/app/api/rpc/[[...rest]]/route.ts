@@ -1,19 +1,21 @@
 import { appRouter } from "@nyx/api/routers/index";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { OpenAPIReferencePlugin } from "@orpc/openapi/plugins";
-import { onError } from "@orpc/server";
+import { ORPCError, onError } from "@orpc/server";
 import { RPCHandler } from "@orpc/server/fetch";
 import { ZodToJsonSchemaConverter } from "@orpc/zod/zod4";
 import type { NextRequest } from "next/server";
 
 import { createContext } from "../../../../context";
 
+// Handled errors (bad photo, rejected garment, limits) are part of normal use; log only the rest.
+const logUnexpected = (error: unknown) => {
+	if (error instanceof ORPCError && error.status < 500) return;
+	console.error(error);
+};
+
 const rpcHandler = new RPCHandler(appRouter, {
-	interceptors: [
-		onError((error) => {
-			console.error(error);
-		}),
-	],
+	interceptors: [onError(logUnexpected)],
 });
 const apiHandler = new OpenAPIHandler(appRouter, {
 	plugins: [
@@ -21,11 +23,7 @@ const apiHandler = new OpenAPIHandler(appRouter, {
 			schemaConverters: [new ZodToJsonSchemaConverter()],
 		}),
 	],
-	interceptors: [
-		onError((error) => {
-			console.error(error);
-		}),
-	],
+	interceptors: [onError(logUnexpected)],
 });
 
 async function handleRequest(req: NextRequest) {
