@@ -1,4 +1,4 @@
-# mira
+# nyx
 
 This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines Next.js, Self, ORPC, and more.
 
@@ -63,7 +63,7 @@ npx shadcn@latest add accordion dialog popover sheet table -c packages/ui
 Import shared components like this:
 
 ```tsx
-import { Button } from "@mira/ui/components/button";
+import { Button } from "@nyx/ui/components/button";
 ```
 
 ### Add app-specific blocks
@@ -80,6 +80,29 @@ Bun's automatic env loading is disabled in `bunfig.toml`; the framework integrat
 
 Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
 
+## Clothsy try-on API
+
+Nyx calls the [Clothsy AI try-on API](https://clothsyai.fabricvton.com/docs/api/) through the official `clothsy-ai` SDK, from the server only.
+
+- **Mock mode (default):** `CLOTHSY_MODE=mock`. The SDK talks to an in-process fake of the API (`packages/clothsy/src/mock-server.ts`) with the same shapes, status codes, error codes, idempotency, rate limits and credit rules. No key needed and no credits spent. Put `[mock:reject-person]`, `[mock:reject-garment]` or `[mock:fail]` in a try-on title to force that outcome.
+- **Live mode:** add to `apps/web/.env`:
+
+  ```bash
+  CLOTHSY_MODE=live
+  CLOTHSY_API_KEY=clothsy_live_...
+  ```
+
+Garment catalog (run from `apps/web`; see `garments.example.json`):
+
+```bash
+bun run garments seed garments.json        # load or update garments
+bun run garments test me.jpg --yes         # try every untested garment on each photo (1 credit each in live mode)
+```
+
+Try-on flow (oRPC): `recordConsent` → `uploadPhoto` → `startTryOn` → poll `getTryOn` every 2.5 s → show `resultUrl` (served from `/api/results/<id>`). Photos and results live in `apps/web/.storage/` (git-ignored).
+
+`CLOTHSY_CREDIT_FLOOR` (default 15) stops new try-ons once the balance falls to that level. Check the mode and balance with `POST /api/rpc/clothsyStatus`. Run the mock's tests with `bun run test`.
+
 ## Git Hooks and Formatting
 
 - Run checks: `bun run check`
@@ -87,12 +110,13 @@ Run standalone Node/Bun tools that use Varlock from the owning app directory so 
 ## Project Structure
 
 ```
-mira/
+nyx/
 ├── apps/
 │   └── web/         # Fullstack application (Next.js)
 ├── packages/
 │   ├── ui/          # Shared shadcn/ui components and styles
 │   ├── api/         # API layer / business logic
+│   ├── clothsy/     # Clothsy SDK client + in-process mock of the API
 │   └── db/          # Database schema & queries
 ```
 

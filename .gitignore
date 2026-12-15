@@ -51,8 +51,14 @@ lerna-debug.log*
 coverage
 .nyc_output
 
+# Planning notes (local only)
+plan.md
+
 # Misc
 *.tgz
 .cache
 tmp
 temp
+
+# Private photos and try-on results
+.storage

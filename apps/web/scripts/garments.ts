@@ -1,0 +1,134 @@
+/**
+ * Catalog tools. Run from apps/web:
+ *
+ *   bun run garments seed garments.json            load or update the catalog
+ *   bun run garments test me.jpg [friend.jpg] --yes  try every untested garment on each photo
+ *
+ * `test` spends 1 credit per garment per photo in live mode. Only use photos
+ * of adults with a signed release.
+ */
+import "varlock/auto-load";
+
+import { readFile } from "node:fs/promises";
+import { setTimeout as sleep } from "node:timers/promises";
+
+import {
+	checkCredits,
+	getTryOn,
+	PipelineError,
+	recordConsent,
+	savePersonPhoto,
+	startTryOn,
+} from "@nyx/api/tryon";
+import { garments } from "@nyx/db/schema/index";
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+
+import { ENV } from "../src/env";
+import { clothsy, db, publicDir, storageDir } from "../src/services";
+
+const deps = {
+	db,
+	clothsy,
+	storageDir,
+	publicDir,
+	creditFloor: ENV.CLOTHSY_CREDIT_FLOOR,
+};
+
+const Garment = z.object({
+	id: z.string().regex(/^[a-z0-9-]+$/),
+	title: z.string().min(1).max(120),
+	imageUrl: z
+		.string()
+		.regex(/^(https:\/\/|\/)/, "https:// URL or /path under public/"),
+	priceCents: z.number().int().optional(),
+	currency: z.string().optional(),
+	fabric: z.string().optional(),
+	fitNotes: z.string().optional(),
+	description: z.string().optional(),
+});
+
+async function seed(file: string) {
+	const list = z.array(Garment).parse(JSON.parse(await readFile(file, "utf8")));
+	for (const g of list) {
+		await db
+			.insert(garments)
+			.values(g)
+			.onConflictDoUpdate({ target: garments.id, set: g });
+	}
+	console.log(`Loaded ${list.length} garments.`);
+}
+
+async function test(photos: string[], confirmed: boolean) {
+	const untested = await db
+		.select()
+		.from(garments)
+		.where(eq(garments.testStatus, "untested"));
+	const cost = untested.length * photos.length;
+	console.log(
+		`${untested.length} untested garments × ${photos.length} photos = up to ${cost} try-ons.`,
+	);
+	console.log(
+		`Mode: ${ENV.CLOTHSY_MODE}. Balance: ${await checkCredits(deps)} (floor ${deps.creditFloor}).`,
+	);
+	if (!confirmed) return console.log("Add --yes to run.");
+
+	const consent = await recordConsent(deps, {
+		method: "typed",
+		statement:
+			"Team test photo: an adult with a signed release, or AI-generated with no real person.",
+		statementVersion: "team-test-v1",
+	});
+
+	for (const file of photos) {
+		const photo = await savePersonPhoto(deps, {
+			consentId: consent.id,
+			bytes: new Uint8Array(await readFile(file)),
+		});
+		for (const g of untested) {
+			let line: string;
+			try {
+				let row = await startTryOn(deps, {
+					personPhotoId: photo.id,
+					garmentId: g.id,
+				});
+				while (row.status === "pending") {
+					await sleep(2500);
+					row = await getTryOn(deps, row.id);
+				}
+				line =
+					row.status === "success"
+						? `ok      ${((row.latencyMs ?? 0) / 1000).toFixed(1)}s  /api/results/${row.id}`
+						: `failed  ${row.message}`;
+			} catch (error) {
+				if (!(error instanceof PipelineError)) throw error;
+				if (error.code === "GARMENT_REJECTED") {
+					await db
+						.update(garments)
+						.set({ testStatus: "rejected", active: false })
+						.where(eq(garments.id, g.id));
+				}
+				line = `error   ${error.code}`;
+				if (error.code === "CREDIT_FLOOR")
+					return console.log("Stopped: credit floor reached.");
+			}
+			console.log(`${file}  ${g.id.padEnd(28)} ${line}`);
+		}
+	}
+	console.log(
+		"\nLook at each result. Mark garments that render badly with test_status='poor' and active=0 (bun run db:studio).",
+	);
+	console.log("Mark the good ones test_status='ok'.");
+}
+
+const [command, ...args] = process.argv.slice(2);
+if (command === "seed" && args[0]) await seed(args[0]);
+else if (command === "test" && args.some((a) => !a.startsWith("--"))) {
+	await test(
+		args.filter((a) => !a.startsWith("--")),
+		args.includes("--yes"),
+	);
+} else
+	console.log(
+		"Usage: bun run garments seed <file.json> | test <photo.jpg>... [--yes]",
+	);

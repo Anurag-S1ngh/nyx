@@ -1,5 +1,5 @@
 {
-  "name": "@mira/config",
-  "version": "0.0.0",
-  "private": true
+	"name": "@nyx/config",
+	"version": "0.0.0",
+	"private": true
 }

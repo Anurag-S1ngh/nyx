@@ -1,0 +1,21 @@
+{
+	"name": "@nyx/clothsy",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./*": "./src/*.ts"
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"check-types": "tsc -b",
+		"test": "bun test"
+	},
+	"devDependencies": {
+		"@nyx/config": "workspace:*",
+		"@types/bun": "latest",
+		"typescript": "catalog:"
+	},
+	"dependencies": {
+		"clothsy-ai": "^0.1.1"
+	}
+}

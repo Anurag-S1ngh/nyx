@@ -1,5 +1,14 @@
-import type { Database } from "@mira/db";
+import type { Clothsy, ClothsyMode } from "@nyx/clothsy";
+import type { Database } from "@nyx/db";
 
 export type Context = {
-  db: Database;
+	db: Database;
+	clothsy: Clothsy;
+	clothsyMode: ClothsyMode;
+	/** Refuse new try-ons once the balance is at or below this. */
+	creditFloor: number;
+	/** Private folder for photos and results. */
+	storageDir: string;
+	/** Web app public/ folder, for locally hosted garment images. */
+	publicDir: string;
 };

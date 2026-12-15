@@ -1,29 +1,29 @@
 {
-  "name": "@mira/db",
-  "type": "module",
-  "exports": {
-    ".": "./src/index.ts",
-    "./*": "./src/*.ts"
-  },
-  "scripts": {
-    "build": "tsc -b",
-    "check-types": "tsc -b",
-    "db:push": "drizzle-kit push",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate:deploy": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio",
-    "db:migrate": "drizzle-kit migrate"
-  },
-  "dependencies": {
-    "@libsql/client": "catalog:",
-    "drizzle-orm": "1.0.0-rc.6",
-    "libsql": "catalog:",
-    "zod": "catalog:"
-  },
-  "devDependencies": {
-    "@mira/config": "workspace:*",
-    "drizzle-kit": "1.0.0-rc.6",
-    "typescript": "catalog:",
-    "varlock": "catalog:"
-  }
+	"name": "@nyx/db",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./*": "./src/*.ts"
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"check-types": "tsc -b",
+		"db:push": "drizzle-kit push",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate:deploy": "drizzle-kit migrate",
+		"db:studio": "drizzle-kit studio",
+		"db:migrate": "drizzle-kit migrate"
+	},
+	"dependencies": {
+		"@libsql/client": "catalog:",
+		"drizzle-orm": "1.0.0-rc.6",
+		"libsql": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@nyx/config": "workspace:*",
+		"drizzle-kit": "1.0.0-rc.6",
+		"typescript": "catalog:",
+		"varlock": "catalog:"
+	}
 }

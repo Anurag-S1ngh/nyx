@@ -1,0 +1,82 @@
+[
+	{
+		"id": "navy-wool-blazer",
+		"title": "Navy wool blazer",
+		"imageUrl": "/garments/navy-wool-blazer.jpg",
+		"priceCents": 12900,
+		"currency": "USD",
+		"fabric": "Wool blend with a light lining. Smooth, slightly stiff.",
+		"fitNotes": "Tailored through the waist. Sleeves are cut to end at the wrist bone. The hem sits at the hip.",
+		"description": "Single-breasted with two buttons and notch lapels."
+	},
+	{
+		"id": "white-oxford-shirt",
+		"title": "White cotton oxford shirt",
+		"imageUrl": "/garments/white-oxford-shirt.jpg",
+		"priceCents": 5900,
+		"currency": "USD",
+		"fabric": "Cotton oxford. Soft, a little textured, breathable.",
+		"fitNotes": "Regular fit, straight through the body. Long sleeves with button cuffs. The hem falls below the waistband, long enough to tuck in.",
+		"description": "Button-down collar, buttons all the way down the front."
+	},
+	{
+		"id": "sage-linen-midi-dress",
+		"title": "Sage green linen midi dress",
+		"imageUrl": "/garments/sage-linen-midi-dress.jpg",
+		"priceCents": 8900,
+		"currency": "USD",
+		"fabric": "Linen. Light and cool, creases easily.",
+		"fitNotes": "Sleeveless with a round neckline. Relaxed through the body, the skirt flares gently and is cut to end at mid-calf.",
+		"description": "Pull-on dress with no fastenings."
+	},
+	{
+		"id": "black-crewneck-sweater",
+		"title": "Black ribbed crewneck sweater",
+		"imageUrl": "/garments/black-crewneck-sweater.jpg",
+		"priceCents": 6900,
+		"currency": "USD",
+		"fabric": "Cotton and wool rib knit. Soft and stretchy, medium weight.",
+		"fitNotes": "Close-fitting, with ribbed cuffs and hem. Long sleeves. The hem sits at the hip.",
+		"description": "Round crew neck, pulls on over the head."
+	},
+	{
+		"id": "camel-trench-coat",
+		"title": "Camel double-breasted trench coat",
+		"imageUrl": "/garments/camel-trench-coat.jpg",
+		"priceCents": 18900,
+		"currency": "USD",
+		"fabric": "Cotton gabardine. Firm, smooth and water-resistant.",
+		"fitNotes": "Roomy enough to layer over a sweater. Ties at the waist with a belt. The hem is cut to fall at the knee.",
+		"description": "Double-breasted with a wide collar and a waist belt."
+	},
+	{
+		"id": "light-wash-denim-jacket",
+		"title": "Light-wash denim jacket",
+		"imageUrl": "/garments/light-wash-denim-jacket.jpg",
+		"priceCents": 7900,
+		"currency": "USD",
+		"fabric": "Cotton denim. Sturdy, softens with wear.",
+		"fitNotes": "Classic straight fit. The hem sits at the waist, so it is shorter than most jackets. Sleeves end at the wrist.",
+		"description": "Metal buttons down the front and two buttoned chest pockets."
+	},
+	{
+		"id": "red-floral-wrap-dress",
+		"title": "Red floral wrap dress",
+		"imageUrl": "/garments/red-floral-wrap-dress.jpg",
+		"priceCents": 9900,
+		"currency": "USD",
+		"fabric": "Viscose. Light, smooth and drapey.",
+		"fitNotes": "Wraps across the body and ties at the waist, so the fit adjusts. V-neck with short flutter sleeves. The hem is cut to fall at the knee.",
+		"description": "Red with a small white flower print."
+	},
+	{
+		"id": "breton-striped-top",
+		"title": "Navy and white Breton striped top",
+		"imageUrl": "/garments/breton-striped-top.jpg",
+		"priceCents": 4900,
+		"currency": "USD",
+		"fabric": "Cotton jersey. Soft with a little stretch.",
+		"fitNotes": "Straight fit, not tight. Wide boat neckline that sits across the collarbones. Long sleeves. The hem sits at the hip.",
+		"description": "White with even horizontal navy stripes."
+	}
+]

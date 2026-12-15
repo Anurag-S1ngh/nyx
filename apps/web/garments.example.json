@@ -1,0 +1,12 @@
+[
+	{
+		"id": "navy-wool-blazer",
+		"title": "Navy wool blazer",
+		"imageUrl": "https://example.com/images/navy-wool-blazer.jpg",
+		"priceCents": 12900,
+		"currency": "USD",
+		"fabric": "Wool blend, light lining",
+		"fitNotes": "Tailored through the waist. Sleeves end at the wrist bone. Hem sits at the hip.",
+		"description": "Single-breasted, two buttons, notch lapel."
+	}
+]

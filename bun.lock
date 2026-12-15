@@ -3,13 +3,13 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "mira",
+      "name": "nyx",
       "dependencies": {
         "zod": "catalog:",
       },
       "devDependencies": {
         "@biomejs/biome": "^2.6.10",
-        "@mira/config": "workspace:*",
+        "@nyx/config": "workspace:*",
         "@types/node": "catalog:",
         "turbo": "^2.11.14",
         "typescript": "catalog:",
@@ -21,9 +21,10 @@
       "version": "0.1.0",
       "dependencies": {
         "@libsql/client": "catalog:",
-        "@mira/api": "workspace:*",
-        "@mira/db": "workspace:*",
-        "@mira/ui": "workspace:*",
+        "@nyx/api": "workspace:*",
+        "@nyx/clothsy": "workspace:*",
+        "@nyx/db": "workspace:*",
+        "@nyx/ui": "workspace:*",
         "@orpc/client": "catalog:",
         "@orpc/openapi": "catalog:",
         "@orpc/server": "catalog:",
@@ -33,6 +34,7 @@
         "@tanstack/react-query": "^5.108.7",
         "@varlock/nextjs-integration": "2.0.1",
         "babel-plugin-react-compiler": "^1.0.0",
+        "drizzle-orm": "1.0.0-rc.6",
         "libsql": "catalog:",
         "lucide-react": "catalog:",
         "next": "^16.4.6",
@@ -44,7 +46,7 @@
         "zod": "catalog:",
       },
       "devDependencies": {
-        "@mira/config": "workspace:*",
+        "@nyx/config": "workspace:*",
         "@tailwindcss/postcss": "catalog:",
         "@tanstack/react-query-devtools": "^5.108.7",
         "@types/node": "catalog:",
@@ -55,26 +57,40 @@
       },
     },
     "packages/api": {
-      "name": "@mira/api",
+      "name": "@nyx/api",
       "dependencies": {
-        "@mira/db": "workspace:*",
+        "@nyx/clothsy": "workspace:*",
+        "@nyx/db": "workspace:*",
         "@orpc/client": "catalog:",
         "@orpc/openapi": "catalog:",
         "@orpc/server": "catalog:",
         "@orpc/zod": "catalog:",
+        "drizzle-orm": "1.0.0-rc.6",
         "zod": "catalog:",
       },
       "devDependencies": {
-        "@mira/config": "workspace:*",
+        "@nyx/config": "workspace:*",
+        "@types/bun": "latest",
+        "typescript": "catalog:",
+      },
+    },
+    "packages/clothsy": {
+      "name": "@nyx/clothsy",
+      "dependencies": {
+        "clothsy-ai": "^0.1.1",
+      },
+      "devDependencies": {
+        "@nyx/config": "workspace:*",
+        "@types/bun": "latest",
         "typescript": "catalog:",
       },
     },
     "packages/config": {
-      "name": "@mira/config",
+      "name": "@nyx/config",
       "version": "0.0.0",
     },
     "packages/db": {
-      "name": "@mira/db",
+      "name": "@nyx/db",
       "dependencies": {
         "@libsql/client": "catalog:",
         "drizzle-orm": "1.0.0-rc.6",
@@ -82,14 +98,14 @@
         "zod": "catalog:",
       },
       "devDependencies": {
-        "@mira/config": "workspace:*",
+        "@nyx/config": "workspace:*",
         "drizzle-kit": "1.0.0-rc.6",
         "typescript": "catalog:",
         "varlock": "catalog:",
       },
     },
     "packages/ui": {
-      "name": "@mira/ui",
+      "name": "@nyx/ui",
       "version": "0.0.0",
       "dependencies": {
         "@base-ui/react": "^1.9.0",
@@ -105,7 +121,7 @@
         "tw-animate-css": "^1.4.0",
       },
       "devDependencies": {
-        "@mira/config": "workspace:*",
+        "@nyx/config": "workspace:*",
         "@tailwindcss/postcss": "catalog:",
         "@types/react": "catalog:",
         "@types/react-dom": "catalog:",
@@ -339,14 +355,6 @@
 
     "@libsql/win32-x64-msvc": ["@libsql/win32-x64-msvc@0.5.29", "", { "os": "win32", "cpu": "x64" }, "sha512-4/0CvEdhi6+KjMxMaVbFM2n2Z44escBRoEYpR+gZg64DdetzGnYm8mcNLcoySaDJZNaBd6wz5DNdgRmcI4hXcg=="],
 
-    "@mira/api": ["@mira/api@workspace:packages/api"],
-
-    "@mira/config": ["@mira/config@workspace:packages/config"],
-
-    "@mira/db": ["@mira/db@workspace:packages/db"],
-
-    "@mira/ui": ["@mira/ui@workspace:packages/ui"],
-
     "@modelcontextprotocol/core": ["@modelcontextprotocol/core@2.5.0", "", { "dependencies": { "zod": "^4.2.0" } }, "sha512-rnEcZtyZm/TLb0jmeeHpq4vRGFqUWjwx/6Jrlp3Bd41xAIDD6V27h8E+551bI6NjRIBybN74dUA5rWdKlKeD4A=="],
 
     "@modelcontextprotocol/server": ["@modelcontextprotocol/server@2.5.0", "", { "dependencies": { "@modelcontextprotocol/core": "2.5.0", "@opentelemetry/api": "~1.9.0", "zod": "^4.2.0" } }, "sha512-+dFfxiExDbgLF9rvHgEHbgXUwtl2aGjHNcnPZpnlakm8CSqGj6a47tOJhHAvyk2dwiwZurvtszEtmfrfn3iI5g=="],
@@ -400,6 +408,16 @@
     "@nodelib/fs.stat": ["@nodelib/fs.stat@2.0.5", "", {}, "sha512-RkhPPp2zrqDAQA/2jNhnztcPAlv64XdhIp7a7454A5ovI7Bukxgt7MX7udwAu3zg1DcpPU0rz3VV1SeaqvY4+A=="],
 
     "@nodelib/fs.walk": ["@nodelib/fs.walk@1.2.8", "", { "dependencies": { "@nodelib/fs.scandir": "2.1.5", "fastq": "^1.6.0" } }, "sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg=="],
+
+    "@nyx/api": ["@nyx/api@workspace:packages/api"],
+
+    "@nyx/clothsy": ["@nyx/clothsy@workspace:packages/clothsy"],
+
+    "@nyx/config": ["@nyx/config@workspace:packages/config"],
+
+    "@nyx/db": ["@nyx/db@workspace:packages/db"],
+
+    "@nyx/ui": ["@nyx/ui@workspace:packages/ui"],
 
     "@opentelemetry/api": ["@opentelemetry/api@1.9.1", "", {}, "sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q=="],
 
@@ -531,6 +549,8 @@
 
     "@turbo/windows-arm64": ["@turbo/windows-arm64@2.11.14", "", { "os": "win32", "cpu": "arm64" }, "sha512-jPN+YTn5XkP7OY8Wh2qhdbF4XuBCFjIJDAwse2Vp3hHVCxGnosnKYr4bf7Mm1qECxWdeipFObb9WMhA3fvhEAA=="],
 
+    "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
+
     "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
 
     "@types/react": ["@types/react@19.3.4", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA=="],
@@ -575,6 +595,8 @@
 
     "browserslist": ["browserslist@4.29.6", "", { "dependencies": { "baseline-browser-mapping": "^2.11.37", "caniuse-lite": "^1.0.30001826", "electron-to-chromium": "^1.5.486", "node-releases": "^2.0.64", "update-browserslist-db": "^1.4.0" }, "bin": { "browserslist": "cli.js" } }, "sha512-CmVVIQ3RVc5HxYEc9X84GvxK/C8C1wH8TlKAiO7uTxF8PDwt7r8t9Qk3J9NkMOVzX5O/HbLv3yzxZg9HPrnI9w=="],
 
+    "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
+
     "bundle-name": ["bundle-name@4.1.1", "", { "dependencies": { "run-applescript": "^7.0.0" } }, "sha512-DdH81/zPLVS11EUgWq3tEu/xn+EzljlMYooDNdzWEnFha3R3NBMpMV1UqYIpjYHV/SgpFKMIX1Oh7o06SjM/oA=="],
 
     "caniuse-lite": ["caniuse-lite@1.0.30001833", "", {}, "sha512-XJcnnYFV24XmwtjzSWuL0kXxIzVT7o7V3FQevoF/jfMn4AYLhr3FGXAzUwyS82mXyVW6X9i9rb4SgB/jUPPYFA=="],
@@ -588,6 +610,8 @@
     "cli-spinners": ["cli-spinners@2.9.2", "", {}, "sha512-ywqV+5MmyL4E7ybXgKys4DugZbX0FC6LnwrhjuykIjnK9k8OQacQ7axGKnjDXWNhns0xot3bZI5h55H8yo9cJg=="],
 
     "client-only": ["client-only@0.0.1", "", {}, "sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA=="],
+
+    "clothsy-ai": ["clothsy-ai@0.1.1", "", { "peerDependencies": { "next": ">=14", "react": ">=18" }, "optionalPeers": ["next", "react"] }, "sha512-SWogQ9bPT51p7f4APIqoEojDKTj/esLShbIc9G1At09NtX6BBHgp8XLXo4RnQICRwxf3r/fS82dse6038VESxw=="],
 
     "clsx": ["clsx@2.1.1", "", {}, "sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA=="],
 
