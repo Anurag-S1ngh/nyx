@@ -3,9 +3,10 @@
 import { Button } from "@nyx/ui/components/button";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-
+import { AskPanel } from "@/components/nyx/ask-panel";
 import { CaptureStep } from "@/components/nyx/capture-step";
 import { CatalogStep, type Garment } from "@/components/nyx/catalog-step";
+import { ComparePanel, type Tried } from "@/components/nyx/compare-panel";
 import { ConsentStep } from "@/components/nyx/consent-step";
 import { FitReport } from "@/components/nyx/fit-report";
 import { TryOnView } from "@/components/nyx/try-on-view";
@@ -31,7 +32,7 @@ export default function Home() {
 	const [step, setStep] = useState<Step>("welcome");
 	const [session, setSession] = useState<Session>({});
 	const [garment, setGarment] = useState<Garment | null>(null);
-	const [triedIds, setTriedIds] = useState(new Set<string>());
+	const [tried, setTried] = useState(new Map<string, Tried>());
 	const [uploading, setUploading] = useState(false);
 	const [photoError, setPhotoError] = useState<string | null>(null);
 	const garments = useQuery(orpc.garments.queryOptions());
@@ -81,7 +82,7 @@ export default function Home() {
 
 	const newPhoto = () => {
 		save({ consentId: session.sample ? undefined : session.consentId });
-		setTriedIds(new Set());
+		setTried(new Map());
 		setStep(session.sample || !session.consentId ? "consent" : "photo");
 	};
 
@@ -135,13 +136,26 @@ export default function Home() {
 				onBack={() => setStep("catalog")}
 				onNewPhoto={newPhoto}
 				onDone={(row) => {
-					setTriedIds((s) => new Set(s).add(row.garmentId));
+					setTried((m) =>
+						new Map(m).set(row.garmentId, { garment, tryOnId: row.id }),
+					);
 					say("Your try-on is ready. This is an AI-made preview.", {
 						interrupt: false,
 					});
 				}}
 			>
-				{(row) => <FitReport tryOnId={row.id} garment={garment} />}
+				{(row) => (
+					<>
+						<FitReport tryOnId={row.id} garment={garment} />
+						<AskPanel tryOnId={row.id} />
+						<ComparePanel
+							current={{ garment, tryOnId: row.id }}
+							others={[...tried.values()].filter(
+								(t) => t.garment.id !== garment.id,
+							)}
+						/>
+					</>
+				)}
 			</TryOnView>
 		);
 	}
@@ -150,7 +164,7 @@ export default function Home() {
 		<CatalogStep
 			garments={garments.data}
 			loading={garments.isLoading}
-			triedIds={triedIds}
+			triedIds={new Set(tried.keys())}
 			onNewPhoto={newPhoto}
 			onTry={(g) => {
 				setGarment(g);

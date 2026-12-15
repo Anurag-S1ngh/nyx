@@ -56,8 +56,7 @@ export function DeleteMyData() {
 					Delete your photo and all its try-ons? This can't be undone.
 				</p>
 				<Button
-					variant="destructive"
-					className="h-12 px-6 text-base"
+					className="h-12 bg-red-700 px-6 text-base text-white hover:bg-red-800"
 					disabled={state === "busy"}
 					onClick={remove}
 				>
@@ -76,8 +75,7 @@ export function DeleteMyData() {
 	return (
 		<div>
 			<Button
-				variant="destructive"
-				className="h-12 px-6 text-base"
+				className="h-12 bg-red-700 px-6 text-base text-white hover:bg-red-800"
 				onClick={() => setState("confirm")}
 			>
 				Delete my photo and try-ons
