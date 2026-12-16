@@ -8,7 +8,7 @@ Items marked (you) need your accounts, real people or the live API.
 - [x] Vision key: Gemini (`VISION_MODE=live`, `gemini-3-flash-preview`).
 - [x] Garment test, live: all 8 garments on the sample model succeeded (13–55 s each). The sample-model flow is pre-rendered in the local database.
 - [x] All 8 renders checked by eye and marked `ok`.
-- [x] Fit report evaluation: one hem error (mid-calf vs just below the knee) fixed by defining hem landmarks; all 8 reports now match their images. Wrong-garment pairs are refused. Not yet tested: a same-garment colour drift.
+- [x] Fit report evaluation: one hem error (mid-calf vs just below the knee) fixed by defining hem landmarks; all 8 reports now match their images. Wrong-garment pairs are refused, and a colour-shifted render of the right garment gets "Don't judge the fit from this one".
 - [ ] (you) One real consenting adult for the video, with a signed release.
 - [ ] (you) If possible, one blind or low-vision tester. Their words in the description beat anything we write.
 - [ ] (you) Deploy (see README, "Deploy"), with a volume at `/data`. The Docker image is built and tested locally (cold start, live keys at runtime, data survives restarts). A fresh deployment has an empty cache, so pre-render the sample model there with `garments test` (8 credits), or copy `local.db` and `apps/web/.storage` onto the volume. Set `CLOTHSY_TRYONS_PER_PERSON` and `CLOTHSY_CREDIT_FLOOR` so judges can't run you dry. Budget about 30 credits for judges.
@@ -54,17 +54,17 @@ Nyx is a try-on you can hear. It puts a garment on a photo of you with the Cloth
 
 ## Demo video script (2:45 max)
 
-| Time | Picture | Words (voice-over or captions) |
-|---|---|---|
-| 0:00–0:15 | A normal try-on site with VoiceOver on. Focus lands on the result. VoiceOver says "image". | "This is how a blind shopper experiences virtual try-on: 'image'. That's all." |
-| 0:15–0:30 | Nyx welcome screen. Press Start. Nyx reads the consent; the person says "I agree". | "Nyx is a fitting room you can hear. It asks for consent out loud, and you agree out loud." |
-| 0:30–0:55 | Guided camera. The person stands too close; Nyx: "Your feet are cut off. Step back." They step back; Nyx: "Got it." | "It guides the photo by voice, so the try-on gets a good input the first time." |
-| 0:55–1:10 | Catalog read aloud; pick the blazer. Nyx reads the fabric while Clothsy renders. | "While the Clothsy API renders, Nyx reads you the garment, so there's no dead air." |
-| 1:10–1:40 | **Screen black.** Audio only: the full fit report. | Let the report play. |
-| 1:40–1:55 | Screen back on. The render matches what was said. | "What you heard is what the picture shows." |
-| 1:55–2:15 | A render where the colour or length drifted. Nyx: "Don't judge the fit from this one…" | "And when the picture doesn't match the product, Nyx says so." |
-| 2:15–2:30 | Ask by voice: "Can I tuck it in?" Nyx answers. | "Follow-up questions cost nothing: no new try-on." |
-| 2:30–2:45 | Architecture card: Clothsy `images`, `tryons` and `account`; idempotency; credit floor; AI label. | "Built on the Clothsy try-on API, for everyone fashion forgets." |
+| Time      | Picture                                                                                                             | Words (voice-over or captions)                                                              |
+| --------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 0:00–0:15 | A normal try-on site with VoiceOver on. Focus lands on the result. VoiceOver says "image".                          | "This is how a blind shopper experiences virtual try-on: 'image'. That's all."              |
+| 0:15–0:30 | Nyx welcome screen. Press Start. Nyx reads the consent; the person says "I agree".                                  | "Nyx is a fitting room you can hear. It asks for consent out loud, and you agree out loud." |
+| 0:30–0:55 | Guided camera. The person stands too close; Nyx: "Your feet are cut off. Step back." They step back; Nyx: "Got it." | "It guides the photo by voice, so the try-on gets a good input the first time."             |
+| 0:55–1:10 | Catalog read aloud; pick the blazer. Nyx reads the fabric while Clothsy renders.                                    | "While the Clothsy API renders, Nyx reads you the garment, so there's no dead air."         |
+| 1:10–1:40 | **Screen black.** Audio only: the full fit report.                                                                  | Let the report play.                                                                        |
+| 1:40–1:55 | Screen back on. The render matches what was said.                                                                   | "What you heard is what the picture shows."                                                 |
+| 1:55–2:15 | A render where the colour or length drifted. Nyx: "Don't judge the fit from this one…"                              | "And when the picture doesn't match the product, Nyx says so."                              |
+| 2:15–2:30 | Ask by voice: "Can I tuck it in?" Nyx answers.                                                                      | "Follow-up questions cost nothing: no new try-on."                                          |
+| 2:30–2:45 | Architecture card: Clothsy `images`, `tryons` and `account`; idempotency; credit floor; AI label.                   | "Built on the Clothsy try-on API, for everyone fashion forgets."                            |
 
 Notes: use the real consenting adult, not the synthetic model. No copyrighted music. Show it running on the device it's built for (a laptop browser; a phone browser works too). To film the drift moment, keep a real drifted render from the garment test, or run in mock mode with `[mock:drift]` in a garment title and say on screen that it's a staged example.
 

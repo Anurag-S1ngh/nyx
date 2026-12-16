@@ -26,13 +26,13 @@ Accessibility: axe-core (WCAG 2.2 AA + best practice) reports zero violations on
 
 All calls are server-side through the official [`clothsy-ai`](https://clothsyai.fabricvton.com/docs/api/sdk) SDK (`packages/api/src/tryon.ts`).
 
-| Step | Clothsy call | Details |
-|---|---|---|
-| Photo | `POST /images` | The consented photo is uploaded once and its id reused for every garment. Ids expire after 24 h, so Nyx keeps its own copy and re-uploads it just before expiry. |
-| Garment | `POST /images` or URL | Catalog images in `public/` are uploaded (free); HTTPS URLs are passed through. |
-| Try-on | `POST /tryons` | With the garment `title` (it improves placement) and `consent: true`. Each try-on row sends a stable `Idempotency-Key`, so retries never charge twice. |
-| Result | `GET /tryons/{id}` | Polled every 2.5 s. The result is downloaded straight away and stored byte-for-byte, so Clothsy's embedded AI label survives; `resultUrl` dies after 24 h. |
-| Credits | `GET /account` | Checked before every new try-on. Below `CLOTHSY_CREDIT_FLOOR`, new try-ons pause. |
+| Step    | Clothsy call          | Details                                                                                                                                                          |
+| ------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Photo   | `POST /images`        | The consented photo is uploaded once and its id reused for every garment. Ids expire after 24 h, so Nyx keeps its own copy and re-uploads it just before expiry. |
+| Garment | `POST /images` or URL | Catalog images in `public/` are uploaded (free); HTTPS URLs are passed through.                                                                                  |
+| Try-on  | `POST /tryons`        | With the garment `title` (it improves placement) and `consent: true`. Each try-on row sends a stable `Idempotency-Key`, so retries never charge twice.           |
+| Result  | `GET /tryons/{id}`    | Polled every 2.5 s. The result is downloaded straight away and stored byte-for-byte, so Clothsy's embedded AI label survives; `resultUrl` dies after 24 h.       |
+| Credits | `GET /account`        | Checked before every new try-on. Below `CLOTHSY_CREDIT_FLOOR`, new try-ons pause.                                                                                |
 
 - **Credit discipline:** results are cached per photo + garment + title, so asking again is free. A failed try-on stays in the ledger and a retry starts a fresh one; Clothsy refunds the failure. Each visitor may start `CLOTHSY_TRYONS_PER_PERSON` new try-ons.
 - **Errors become speech:** every Clothsy error code maps to a plain message with a next step. `PERSON_PHOTO_REJECTED` sends you back to a coached retake, `GARMENT_REJECTED` hides the item, and `RATE_LIMITED` waits and retries with the same key.
