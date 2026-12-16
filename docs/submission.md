@@ -4,17 +4,17 @@
 
 Items marked (you) need your accounts, real people or the live API.
 
-- [ ] (you) Clothsy API key in `apps/web/.env` (`CLOTHSY_MODE=live`).
-- [ ] (you) Vision key: a Gemini key from aistudio.google.com (`VISION_MODE=live`).
-- [ ] Garment test, live: `cd apps/web && bun run garments test public/samples/model-a.jpg --yes` (8 credits). This also pre-renders the free sample-model flow for judges.
-- [ ] Look at each result. In `bun run db:studio`, set `test_status` to `ok`, or to `poor` with `active=0` for bad ones.
-- [ ] Fit report evaluation: `bun run garments report`. For each image, check every sentence is true. Note any false claim. If the vision model overclaims, tighten `VISION_PROMPT` in `packages/api/src/fit-report.ts`.
+- [x] Clothsy API key in `apps/web/.env` (`CLOTHSY_MODE=live`). Free platform key: 20 credits, 12 left. The 100-credit hackathon key still comes from the organisers' form.
+- [x] Vision key: Gemini (`VISION_MODE=live`, `gemini-3-flash-preview`).
+- [x] Garment test, live: all 8 garments on the sample model succeeded (13–55 s each). The sample-model flow is pre-rendered in the local database.
+- [x] All 8 renders checked by eye and marked `ok`.
+- [x] Fit report evaluation: one hem error (mid-calf vs just below the knee) fixed by defining hem landmarks; all 8 reports now match their images. Wrong-garment pairs are refused. Not yet tested: a same-garment colour drift.
 - [ ] (you) One real consenting adult for the video, with a signed release.
 - [ ] (you) If possible, one blind or low-vision tester. Their words in the description beat anything we write.
-- [ ] (you) Deploy (see README, "Deploy"), with a volume at `/data`. Set `CLOTHSY_TRYONS_PER_PERSON` and `CLOTHSY_CREDIT_FLOOR` so judges can't run you dry. Budget about 30 credits for judges.
+- [ ] (you) Deploy (see README, "Deploy"), with a volume at `/data`. The Docker image is built and tested locally (cold start, live keys at runtime, data survives restarts). A fresh deployment has an empty cache, so pre-render the sample model there with `garments test` (8 credits), or copy `local.db` and `apps/web/.storage` onto the volume. Set `CLOTHSY_TRYONS_PER_PERSON` and `CLOTHSY_CREDIT_FLOOR` so judges can't run you dry. Budget about 30 credits for judges.
 - [ ] (you) Push the repo to GitHub, public with the MIT licence, or private and shared with the organisers.
 - [ ] (you) Record the video (script below), upload to YouTube as public or unlisted, and paste the link.
-- [ ] Screenshots: the UI shots in `docs/screenshots/` are from mock mode. Retake the try-on and fit-report screens in live mode.
+- [x] Screenshots in `docs/screenshots/`; `5-tryon-report.jpg` is live (Clothsy + Gemini).
 
 ## Devpost: project description
 
