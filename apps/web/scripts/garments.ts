@@ -60,11 +60,10 @@ async function seed(file: string) {
 	console.log(`Loaded ${list.length} garments.`);
 }
 
-async function test(photos: string[], confirmed: boolean) {
-	const untested = await db
-		.select()
-		.from(garments)
-		.where(eq(garments.testStatus, "untested"));
+async function test(photos: string[], confirmed: boolean, only?: string) {
+	const untested = (
+		await db.select().from(garments).where(eq(garments.testStatus, "untested"))
+	).filter((g) => !only || g.id === only);
 	const cost = untested.length * photos.length;
 	console.log(
 		`${untested.length} untested garments × ${photos.length} photos = up to ${cost} try-ons.`,
@@ -162,8 +161,9 @@ else if (command === "test" && args.some((a) => !a.startsWith("--"))) {
 	await test(
 		args.filter((a) => !a.startsWith("--")),
 		args.includes("--yes"),
+		args.find((a) => a.startsWith("--only="))?.slice("--only=".length),
 	);
 } else
 	console.log(
-		"Usage: bun run garments seed <file.json> | test <photo.jpg>... [--yes] | report",
+		"Usage: bun run garments seed <file.json> | test <photo.jpg>... [--yes] [--only=<garment-id>] | report",
 	);

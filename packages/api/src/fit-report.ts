@@ -43,6 +43,7 @@ export const FitObservation = z.object({
 		"upper_thigh",
 		"above_knee",
 		"knee",
+		"below_knee",
 		"mid_calf",
 		"ankle",
 	]),
@@ -73,7 +74,7 @@ export const VISION_PROMPT = `You check AI virtual try-on images for a blind sho
 Report only what you can see in image 2. Never guess from what the garment "usually" looks like.
 - If something is hidden, cropped, blurry or ambiguous, answer "cant_tell".
 - confidence: "high" only when it is plainly visible; "medium" when visible but not crisp; "low" otherwise.
-- Hem: where the garment's bottom edge falls on this person's body.
+- Hem: where the garment's bottom edge falls on this person's body. Landmarks: waist = at the navel or the top of the trousers' waistband; hip = clearly below the waistband, over the widest part of the hips; upper_thigh = below the crotch; above_knee = a hand's width above the kneecap; knee = at the kneecap; below_knee = between the kneecap and the middle of the calf; mid_calf = halfway between knee and ankle; ankle = at the ankle bone. Pick the nearest landmark; if it sits between two, pick the higher one and use confidence "medium".
 - chest/waist/hips: "close" = follows the body, "relaxed" = some ease, "loose" = clearly away from the body. "cant_tell" if that area is not covered by the garment.
 - fidelity: compare the garment in image 2 against image 1. "differs" when colour, neckline, length or pattern visibly changed. Be strict: a different shade, a different collar, a missing print or a much shorter or longer garment is "differs".
 Return JSON only.`;
@@ -117,6 +118,7 @@ const HEM: Record<string, string> = {
 	upper_thigh: "The hem lands at your upper thigh.",
 	above_knee: "The hem lands just above your knee.",
 	knee: "The hem lands at your knee.",
+	below_knee: "The hem lands just below your knee.",
 	mid_calf: "The hem lands at mid-calf.",
 	ankle: "The hem lands at your ankle.",
 };
@@ -285,51 +287,61 @@ export async function observeFit(
 	if (config.mode === "mock")
 		return mockObservation(input.garmentTitle, input.fitNotes ?? "");
 
-	const response = await (config.fetch ?? fetch)(
-		`${config.baseUrl.replace(/\/$/, "")}/chat/completions`,
-		{
-			method: "POST",
-			headers: {
-				"content-type": "application/json",
-				authorization: `Bearer ${config.apiKey}`,
-			},
-			body: JSON.stringify({
-				model: config.model,
-				temperature: 0,
-				response_format: {
-					type: "json_schema",
-					json_schema: {
-						name: "fit_observation",
-						strict: true,
-						schema: z.toJSONSchema(FitObservation),
-					},
+	const request = () =>
+		(config.fetch ?? fetch)(
+			`${config.baseUrl.replace(/\/$/, "")}/chat/completions`,
+			{
+				method: "POST",
+				headers: {
+					"content-type": "application/json",
+					authorization: `Bearer ${config.apiKey}`,
 				},
-				messages: [
-					{ role: "system", content: VISION_PROMPT },
-					{
-						role: "user",
-						content: [
-							{ type: "text", text: `The garment is: ${input.garmentTitle}.` },
-							{ type: "text", text: "Image 1, the product photo:" },
-							{
-								type: "image_url",
-								image_url: {
-									url: dataUrl(input.product.bytes, input.product.type),
-								},
-							},
-							{ type: "text", text: "Image 2, the AI try-on:" },
-							{
-								type: "image_url",
-								image_url: {
-									url: dataUrl(input.result.bytes, input.result.type),
-								},
-							},
-						],
+				body: JSON.stringify({
+					model: config.model,
+					temperature: 0,
+					response_format: {
+						type: "json_schema",
+						json_schema: {
+							name: "fit_observation",
+							strict: true,
+							schema: z.toJSONSchema(FitObservation),
+						},
 					},
-				],
-			}),
-		},
-	);
+					messages: [
+						{ role: "system", content: VISION_PROMPT },
+						{
+							role: "user",
+							content: [
+								{
+									type: "text",
+									text: `The garment is: ${input.garmentTitle}.`,
+								},
+								{ type: "text", text: "Image 1, the product photo:" },
+								{
+									type: "image_url",
+									image_url: {
+										url: dataUrl(input.product.bytes, input.product.type),
+									},
+								},
+								{ type: "text", text: "Image 2, the AI try-on:" },
+								{
+									type: "image_url",
+									image_url: {
+										url: dataUrl(input.result.bytes, input.result.type),
+									},
+								},
+							],
+						},
+					],
+				}),
+			},
+		);
+	let response = await request();
+	// Hosted models shed load with 429/503; one retry after a short wait usually gets through.
+	if (response.status === 429 || response.status === 503) {
+		await new Promise((r) => setTimeout(r, 2000));
+		response = await request();
+	}
 	if (!response.ok)
 		throw new Error(
 			`Vision model returned ${response.status}: ${(await response.text()).slice(0, 300)}`,
@@ -469,6 +481,7 @@ export function answerQuestion(
 			"upper_thigh",
 			"above_knee",
 			"knee",
+			"below_knee",
 			"mid_calf",
 			"ankle",
 		].includes(v)

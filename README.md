@@ -61,7 +61,7 @@ CLOTHSY_API_KEY=clothsy_live_...
 VISION_MODE=live
 VISION_API_KEY=...            # Gemini key from aistudio.google.com, or any OpenAI-compatible vision API
 # VISION_BASE_URL=...         # default: Gemini's OpenAI-compatible endpoint
-# VISION_MODEL=...            # default: gemini-flash-latest
+# VISION_MODEL=...            # default: gemini-3-flash-preview (about 6 s per report)
 ```
 
 Every setting is declared, typed and documented in `apps/web/.env.schema` (varlock).

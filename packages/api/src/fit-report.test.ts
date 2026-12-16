@@ -218,3 +218,30 @@ describe("observeFit (live)", () => {
 		expect(call).rejects.toThrow();
 	});
 });
+
+test("observeFit retries once when the model is overloaded", async () => {
+	let calls = 0;
+	const fakeFetch = (async () => {
+		calls++;
+		if (calls === 1) return new Response("busy", { status: 503 });
+		return Response.json({
+			choices: [{ message: { content: JSON.stringify(base) } }],
+		});
+	}) as unknown as typeof fetch;
+	const obs = await observeFit(
+		{
+			mode: "live",
+			apiKey: "k",
+			baseUrl: "https://x",
+			model: "m",
+			fetch: fakeFetch,
+		},
+		{
+			garmentTitle: "x",
+			product: { bytes: new Uint8Array(), type: "image/jpeg" },
+			result: { bytes: new Uint8Array(), type: "image/jpeg" },
+		},
+	);
+	expect(obs).toEqual(base);
+	expect(calls).toBe(2);
+});
