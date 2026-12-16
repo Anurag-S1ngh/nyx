@@ -1,0 +1,36 @@
+# Fly.io: one machine with a persistent volume for SQLite, photos and results.
+app = "nyx-fitting-room"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+  DATABASE_URL = "file:/data/nyx.db"
+  STORAGE_DIR = "/data/storage"
+
+[[mounts]]
+  source = "nyx_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # SQLite on one volume: keep exactly one machine. Stopping when idle saves cost;
+  # the first visit after idle waits a few seconds for it to start.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+    method = "GET"
+    path = "/"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

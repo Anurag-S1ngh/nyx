@@ -11,7 +11,7 @@ Items marked (you) need your accounts, real people or the live API.
 - [x] Fit report evaluation: one hem error (mid-calf vs just below the knee) fixed by defining hem landmarks; all 8 reports now match their images. Wrong-garment pairs are refused, and a colour-shifted render of the right garment gets "Don't judge the fit from this one".
 - [ ] (you) One real consenting adult for the video, with a signed release.
 - [ ] (you) If possible, one blind or low-vision tester. Their words in the description beat anything we write.
-- [ ] (you) Deploy (see README, "Deploy"), with a volume at `/data`. The Docker image is built and tested locally (cold start, live keys at runtime, data survives restarts). A fresh deployment has an empty cache, so pre-render the sample model there with `garments test` (8 credits), or copy `local.db` and `apps/web/.storage` onto the volume. Set `CLOTHSY_TRYONS_PER_PERSON` and `CLOTHSY_CREDIT_FLOOR` so judges can't run you dry. Budget about 30 credits for judges.
+- [x] Deployed on Fly.io: https://nyx-fitting-room.fly.dev. The sample model is pre-rendered there (8 try-ons). New try-ons are paused (credit floor 4 = the remaining balance) until the 100-credit hackathon key arrives; then run `fly secrets set CLOTHSY_API_KEY=<new key> CLOTHSY_CREDIT_FLOOR=30`. A scheduled job fills the last 6 sample fit reports after Gemini's daily quota resets and enables the fallback model.
 - [ ] (you) Push the repo to GitHub, public with the MIT licence, or private and shared with the organisers.
 - [ ] (you) Record the video (script below), upload to YouTube as public or unlisted, and paste the link.
 - [x] Screenshots in `docs/screenshots/`; `5-tryon-report.jpg` is live (Clothsy + Gemini).
@@ -70,6 +70,6 @@ Notes: use the real consenting adult, not the synthetic model. No copyrighted mu
 
 ## Testing access for judges
 
-- URL: (your deployed link)
+- URL: https://nyx-fitting-room.fly.dev
 - No login. Press Start, then "Try with a sample model" for a free, instant tour on pre-rendered try-ons, or use your own photo (counts against the per-visitor cap).
 - Best in Chrome or Edge (speech recognition). Safari and Firefox work with typed consent and questions.

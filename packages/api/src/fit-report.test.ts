@@ -245,3 +245,32 @@ test("observeFit retries once when the model is overloaded", async () => {
 	expect(obs).toEqual(base);
 	expect(calls).toBe(2);
 });
+
+test("observeFit falls back to a second model when the first is out of quota", async () => {
+	const models: string[] = [];
+	const fakeFetch = (async (_url: string, init: RequestInit) => {
+		const model = JSON.parse(String(init.body)).model as string;
+		models.push(model);
+		if (model === "main") return new Response("quota", { status: 429 });
+		return Response.json({
+			choices: [{ message: { content: JSON.stringify(base) } }],
+		});
+	}) as unknown as typeof fetch;
+	const obs = await observeFit(
+		{
+			mode: "live",
+			apiKey: "k",
+			baseUrl: "https://x",
+			model: "main",
+			fallbackModel: "lite",
+			fetch: fakeFetch,
+		},
+		{
+			garmentTitle: "x",
+			product: { bytes: new Uint8Array(), type: "image/jpeg" },
+			result: { bytes: new Uint8Array(), type: "image/jpeg" },
+		},
+	);
+	expect(obs).toEqual(base);
+	expect(models).toEqual(["main", "main", "lite"]);
+});

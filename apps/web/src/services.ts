@@ -27,5 +27,6 @@ export const vision: VisionConfig =
 				apiKey: ENV.VISION_API_KEY ?? "",
 				baseUrl: ENV.VISION_BASE_URL,
 				model: ENV.VISION_MODEL,
+				fallbackModel: ENV.VISION_FALLBACK_MODEL || undefined,
 			}
 		: { mode: "mock" };

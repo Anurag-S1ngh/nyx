@@ -267,6 +267,8 @@ export type VisionConfig =
 			apiKey: string;
 			baseUrl: string;
 			model: string;
+			/** Used when the main model is out of quota or overloaded. */
+			fallbackModel?: string;
 			fetch?: typeof fetch;
 	  };
 
@@ -287,7 +289,7 @@ export async function observeFit(
 	if (config.mode === "mock")
 		return mockObservation(input.garmentTitle, input.fitNotes ?? "");
 
-	const request = () =>
+	const request = (model: string) =>
 		(config.fetch ?? fetch)(
 			`${config.baseUrl.replace(/\/$/, "")}/chat/completions`,
 			{
@@ -297,7 +299,7 @@ export async function observeFit(
 					authorization: `Bearer ${config.apiKey}`,
 				},
 				body: JSON.stringify({
-					model: config.model,
+					model,
 					temperature: 0,
 					response_format: {
 						type: "json_schema",
@@ -336,12 +338,16 @@ export async function observeFit(
 				}),
 			},
 		);
-	let response = await request();
+	const busy = (r: Response) => r.status === 429 || r.status === 503;
+	let response = await request(config.model);
 	// Hosted models shed load with 429/503; one retry after a short wait usually gets through.
-	if (response.status === 429 || response.status === 503) {
+	if (busy(response)) {
 		await new Promise((r) => setTimeout(r, 2000));
-		response = await request();
+		response = await request(config.model);
 	}
+	// Still busy or out of quota: a second model beats no report at all.
+	if (busy(response) && config.fallbackModel)
+		response = await request(config.fallbackModel);
 	if (!response.ok)
 		throw new Error(
 			`Vision model returned ${response.status}: ${(await response.text()).slice(0, 300)}`,
