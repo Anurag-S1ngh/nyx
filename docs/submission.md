@@ -1,10 +1,12 @@
 # HackTheFashion Global'26 submission kit
 
+Deadline: **1 Jan 2027, 3:30 am IST** (12 days from 20 Dec). The form promises the 100-credit key by email within 96 h of submitting it (form sent ~17 Dec 01:45 IST, so by ~21 Dec 01:45 IST).
+
 ## Before submitting
 
 Items marked (you) need your accounts, real people or the live API.
 
-- [x] Clothsy API key in `apps/web/.env` (`CLOTHSY_MODE=live`). Free platform key: 20 credits, 12 left. The 100-credit hackathon key still comes from the organisers' form.
+- [x] Clothsy API key in `apps/web/.env` (`CLOTHSY_MODE=live`). Free platform key: 4 credits left. The organisers' 100-credit key comes by email from the form (not arrived as of 20 Dec; search all mail for `clothsy`, `fabricvton`, `hackthefashion`).
 - [x] Vision key: Gemini (`VISION_MODE=live`, `gemini-3-flash-preview`).
 - [x] Garment test, live: all 8 garments on the sample model succeeded (13–55 s each). The sample-model flow is pre-rendered in the local database.
 - [x] All 8 renders checked by eye and marked `ok`.
@@ -12,9 +14,10 @@ Items marked (you) need your accounts, real people or the live API.
 - [ ] (you) One real consenting adult for the video, with a signed release.
 - [ ] (you) If possible, one blind or low-vision tester. Their words in the description beat anything we write.
 - [x] Deployed on Fly.io: https://nyx-fitting-room.fly.dev. The sample model is pre-rendered there (8 try-ons). New try-ons are paused (credit floor 4 = the remaining balance) until the 100-credit hackathon key arrives; then run `fly secrets set CLOTHSY_API_KEY=<new key> CLOTHSY_CREDIT_FLOOR=30`. A scheduled job fills the last 6 sample fit reports after Gemini's daily quota resets and enables the fallback model.
-- [ ] (you) Push the repo to GitHub, public with the MIT licence, or private and shared with the organisers.
-- [ ] (you) Record the video (script below), upload to YouTube as public or unlisted, and paste the link.
-- [x] Screenshots in `docs/screenshots/`; `5-tryon-report.jpg` is live (Clothsy + Gemini).
+- [ ] (you) Share the repo with the organisers. Devpost accepts a private repo shared with `hackthefashion@fabricvton.com` (no need to make it public) or a public repo with the MIT licence.
+- [ ] (you) Record the video (1–3 min, script below), upload to YouTube as public or unlisted, and paste the link.
+- [x] Screenshots in `docs/screenshots/`: `1`–`5` local, `6-live-catalog.jpg` and `7-live-tryon-report.jpg` from https://nyx-fitting-room.fly.dev (live Clothsy + Gemini).
+- Note: judging criteria are the **try-on result, latency and accuracy**. With 4 credits left judges can't run new try-ons until the 100-credit key lands.
 
 ## Devpost: project description
 
