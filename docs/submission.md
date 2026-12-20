@@ -14,7 +14,7 @@ Items marked (you) need your accounts, real people or the live API.
 - [ ] (you) One real consenting adult for the video, with a signed release.
 - [ ] (you) If possible, one blind or low-vision tester. Their words in the description beat anything we write.
 - [x] Deployed on Fly.io: https://nyx-fitting-room.fly.dev. The sample model is pre-rendered there (8 try-ons). New try-ons are paused (credit floor 4 = the remaining balance) until the 100-credit hackathon key arrives; then run `fly secrets set CLOTHSY_API_KEY=<new key> CLOTHSY_CREDIT_FLOOR=30`. A scheduled job fills the last 6 sample fit reports after Gemini's daily quota resets and enables the fallback model.
-- [ ] (you) Share the repo with the organisers. Devpost accepts a private repo shared with `hackthefashion@fabricvton.com` (no need to make it public) or a public repo with the MIT licence.
+- [x] Repo public with the MIT licence: https://github.com/Anurag-S1ngh/nyx (an invite to `hackthefashion@fabricvton.com` failed: not a GitHub account).
 - [ ] (you) Record the video (1–3 min, script below), upload to YouTube as public or unlisted, and paste the link.
 - [x] Screenshots in `docs/screenshots/`: `1`–`5` local, `6-live-catalog.jpg` and `7-live-tryon-report.jpg` from https://nyx-fitting-room.fly.dev (live Clothsy + Gemini).
 - Note: judging criteria are the **try-on result, latency and accuracy**. With 4 credits left judges can't run new try-ons until the 100-credit key lands.
