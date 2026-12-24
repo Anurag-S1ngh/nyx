@@ -1,0 +1,514 @@
+[
+	{
+		"id": "0ea026f4-52f6-4e40-bcf8-f26e773d447e",
+		"garmentId": "navy-wool-blazer",
+		"title": "Navy wool blazer",
+		"idempotencyKey": "0a48053f2923071d8f0082aea2a34bb78063c34b0d5fb1c05d11a82081b087a2",
+		"latencyMs": 54480,
+		"fitObservation": {
+			"source": "model",
+			"model": "gemini-3-flash-preview",
+			"observation": {
+				"garmentVisible": true,
+				"shoulderSeam": {
+					"value": "at_shoulder",
+					"confidence": "high"
+				},
+				"sleeveEnd": {
+					"value": "wrist",
+					"confidence": "high"
+				},
+				"hem": {
+					"value": "hip",
+					"confidence": "high"
+				},
+				"chest": {
+					"value": "relaxed",
+					"confidence": "medium"
+				},
+				"waist": {
+					"value": "relaxed",
+					"confidence": "medium"
+				},
+				"hips": {
+					"value": "relaxed",
+					"confidence": "medium"
+				},
+				"drape": {
+					"value": "structured",
+					"confidence": "high"
+				},
+				"strain": {
+					"value": "none",
+					"confidence": "high"
+				},
+				"fidelity": {
+					"colour": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"neckline": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"length": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"pattern": {
+						"value": "not_applicable",
+						"confidence": "high"
+					}
+				}
+			}
+		}
+	},
+	{
+		"id": "ef56662c-7738-4fe2-8a47-3ab5a580ee94",
+		"garmentId": "white-oxford-shirt",
+		"title": "White cotton oxford shirt",
+		"idempotencyKey": "450dbddf7a478f13e831ec57cee91f9d86a20deadb3d9660d4214f9bb62ceb89",
+		"latencyMs": 42806,
+		"fitObservation": {
+			"source": "model",
+			"model": "gemini-3-flash-preview",
+			"observation": {
+				"garmentVisible": true,
+				"shoulderSeam": {
+					"value": "at_shoulder",
+					"confidence": "high"
+				},
+				"sleeveEnd": {
+					"value": "wrist",
+					"confidence": "high"
+				},
+				"hem": {
+					"value": "hip",
+					"confidence": "high"
+				},
+				"chest": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"waist": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"hips": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"drape": {
+					"value": "structured",
+					"confidence": "medium"
+				},
+				"strain": {
+					"value": "none",
+					"confidence": "high"
+				},
+				"fidelity": {
+					"colour": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"neckline": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"length": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"pattern": {
+						"value": "not_applicable",
+						"confidence": "high"
+					}
+				}
+			}
+		}
+	},
+	{
+		"id": "7628c9c8-2b66-4d5e-ace1-1905a7e9c4ff",
+		"garmentId": "sage-linen-dress",
+		"title": "Sage green linen dress",
+		"idempotencyKey": "ddb9016947e2678df010a412103de377b99743b072eac29cdc61f351d642d128",
+		"latencyMs": 37347,
+		"fitObservation": {
+			"source": "model",
+			"model": "gemini-3-flash-preview",
+			"observation": {
+				"garmentVisible": true,
+				"shoulderSeam": {
+					"value": "no_shoulder_seam",
+					"confidence": "high"
+				},
+				"sleeveEnd": {
+					"value": "sleeveless",
+					"confidence": "high"
+				},
+				"hem": {
+					"value": "below_knee",
+					"confidence": "high"
+				},
+				"chest": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"waist": {
+					"value": "close",
+					"confidence": "high"
+				},
+				"hips": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"drape": {
+					"value": "soft",
+					"confidence": "medium"
+				},
+				"strain": {
+					"value": "none",
+					"confidence": "high"
+				},
+				"fidelity": {
+					"colour": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"neckline": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"length": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"pattern": {
+						"value": "matches",
+						"confidence": "high"
+					}
+				}
+			}
+		}
+	},
+	{
+		"id": "5dd600d5-09b7-4bec-9f9c-2303b0f35993",
+		"garmentId": "black-crewneck-sweater",
+		"title": "Black ribbed crewneck sweater",
+		"idempotencyKey": "d63368b7679675f7584e8d1b044bccf8aaf56eb84beaafb3e52b51bcf6dc889a",
+		"latencyMs": 13445,
+		"fitObservation": {
+			"source": "model",
+			"model": "gemini-3-flash-preview",
+			"observation": {
+				"garmentVisible": true,
+				"shoulderSeam": {
+					"value": "at_shoulder",
+					"confidence": "high"
+				},
+				"sleeveEnd": {
+					"value": "wrist",
+					"confidence": "high"
+				},
+				"hem": {
+					"value": "hip",
+					"confidence": "high"
+				},
+				"chest": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"waist": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"hips": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"drape": {
+					"value": "soft",
+					"confidence": "medium"
+				},
+				"strain": {
+					"value": "none",
+					"confidence": "high"
+				},
+				"fidelity": {
+					"colour": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"neckline": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"length": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"pattern": {
+						"value": "matches",
+						"confidence": "high"
+					}
+				}
+			}
+		}
+	},
+	{
+		"id": "d2eedd55-3ab5-498a-8ae8-9384a519e880",
+		"garmentId": "camel-trench-coat",
+		"title": "Camel double-breasted trench coat",
+		"idempotencyKey": "84433f3f7bd95417c79afdf92f8087479e00fc1a536867b4ed73a5a1eef6e6e2",
+		"latencyMs": 14748,
+		"fitObservation": {
+			"source": "model",
+			"model": "gemini-3-flash-preview",
+			"observation": {
+				"garmentVisible": true,
+				"shoulderSeam": {
+					"value": "at_shoulder",
+					"confidence": "high"
+				},
+				"sleeveEnd": {
+					"value": "wrist",
+					"confidence": "high"
+				},
+				"hem": {
+					"value": "above_knee",
+					"confidence": "high"
+				},
+				"chest": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"waist": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"hips": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"drape": {
+					"value": "structured",
+					"confidence": "high"
+				},
+				"strain": {
+					"value": "none",
+					"confidence": "high"
+				},
+				"fidelity": {
+					"colour": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"neckline": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"length": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"pattern": {
+						"value": "not_applicable",
+						"confidence": "high"
+					}
+				}
+			}
+		}
+	},
+	{
+		"id": "b05cb434-1794-4cfe-ba81-aedff794733f",
+		"garmentId": "light-wash-denim-jacket",
+		"title": "Light-wash denim jacket",
+		"idempotencyKey": "1c043d0d48b9e28baa2c47c1f8dff43793792c89d9c87bf5a29d7618abcd9595",
+		"latencyMs": 31720,
+		"fitObservation": {
+			"source": "model",
+			"model": "gemini-3-flash-preview",
+			"observation": {
+				"garmentVisible": true,
+				"shoulderSeam": {
+					"value": "past_shoulder",
+					"confidence": "high"
+				},
+				"sleeveEnd": {
+					"value": "wrist",
+					"confidence": "high"
+				},
+				"hem": {
+					"value": "hip",
+					"confidence": "high"
+				},
+				"chest": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"waist": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"hips": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"drape": {
+					"value": "structured",
+					"confidence": "high"
+				},
+				"strain": {
+					"value": "none",
+					"confidence": "high"
+				},
+				"fidelity": {
+					"colour": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"neckline": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"length": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"pattern": {
+						"value": "not_applicable",
+						"confidence": "high"
+					}
+				}
+			}
+		}
+	},
+	{
+		"id": "1c2e1939-7d4c-4bce-a6fd-7fdd2d35862b",
+		"garmentId": "red-floral-wrap-dress",
+		"title": "Red floral wrap dress",
+		"idempotencyKey": "4e64bf820618459b7dc2bfe733482e944fba408fd3edab564c9f05edf92b078a",
+		"latencyMs": 34307,
+		"fitObservation": {
+			"source": "model",
+			"model": "gemini-3-flash-preview",
+			"observation": {
+				"garmentVisible": true,
+				"shoulderSeam": {
+					"value": "at_shoulder",
+					"confidence": "high"
+				},
+				"sleeveEnd": {
+					"value": "upper_arm",
+					"confidence": "high"
+				},
+				"hem": {
+					"value": "above_knee",
+					"confidence": "high"
+				},
+				"chest": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"waist": {
+					"value": "close",
+					"confidence": "high"
+				},
+				"hips": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"drape": {
+					"value": "soft",
+					"confidence": "high"
+				},
+				"strain": {
+					"value": "none",
+					"confidence": "high"
+				},
+				"fidelity": {
+					"colour": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"neckline": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"length": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"pattern": {
+						"value": "matches",
+						"confidence": "high"
+					}
+				}
+			}
+		}
+	},
+	{
+		"id": "c8ceeca2-12a7-4342-8da5-93159bd20c94",
+		"garmentId": "breton-striped-top",
+		"title": "Navy and white Breton striped top",
+		"idempotencyKey": "4f467c891cf04760fbbbc7e3ce31e64e9ae93b3b36a92a7476deeaab01121159",
+		"latencyMs": 47986,
+		"fitObservation": {
+			"source": "model",
+			"model": "gemini-3-flash-preview",
+			"observation": {
+				"garmentVisible": true,
+				"shoulderSeam": {
+					"value": "at_shoulder",
+					"confidence": "high"
+				},
+				"sleeveEnd": {
+					"value": "wrist",
+					"confidence": "high"
+				},
+				"hem": {
+					"value": "hip",
+					"confidence": "high"
+				},
+				"chest": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"waist": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"hips": {
+					"value": "relaxed",
+					"confidence": "high"
+				},
+				"drape": {
+					"value": "soft",
+					"confidence": "high"
+				},
+				"strain": {
+					"value": "none",
+					"confidence": "high"
+				},
+				"fidelity": {
+					"colour": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"neckline": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"length": {
+						"value": "matches",
+						"confidence": "high"
+					},
+					"pattern": {
+						"value": "matches",
+						"confidence": "high"
+					}
+				}
+			}
+		}
+	}
+]

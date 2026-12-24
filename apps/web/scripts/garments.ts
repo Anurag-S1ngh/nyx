@@ -2,6 +2,7 @@
  * Catalog tools. Run from apps/web:
  *
  *   bun run garments seed garments.json            load or update the catalog
+ *   bun run garments demo                          load the bundled sample-model try-ons (free)
  *   bun run garments test me.jpg [friend.jpg] --yes  try every untested garment on each photo
  *
  * `test` spends 1 credit per garment per photo in live mode. Only use photos
@@ -9,7 +10,9 @@
  */
 import "varlock/auto-load";
 
-import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { cp, readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
 import {
@@ -21,7 +24,7 @@ import {
 	savePersonPhoto,
 	startTryOn,
 } from "@nyx/api/tryon";
-import { garments, tryOns } from "@nyx/db/schema/index";
+import { consents, garments, personPhotos, tryOns } from "@nyx/db/schema/index";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -58,6 +61,51 @@ async function seed(file: string) {
 			.onConflictDoUpdate({ target: garments.id, set: g });
 	}
 	console.log(`Loaded ${list.length} garments.`);
+}
+
+/**
+ * Load the finished sample-model try-ons from demo/, so a host without a
+ * persistent disk still starts with them. Safe to repeat; spends nothing.
+ */
+async function demo() {
+	const rows: (Pick<
+		typeof tryOns.$inferSelect,
+		"id" | "garmentId" | "title" | "idempotencyKey" | "latencyMs"
+	> & { fitObservation: typeof tryOns.$inferSelect.fitObservation })[] =
+		JSON.parse(await readFile("demo/tryons.json", "utf8"));
+	const model = await readFile(join(publicDir, "samples/model-a.jpg"));
+
+	await db
+		.insert(consents)
+		.values({
+			id: "demo",
+			method: "typed",
+			statement: "Sample model: an AI-generated photo of no real person.",
+			statementVersion: "sample-v1",
+			adultAttested: true,
+		})
+		.onConflictDoNothing();
+	await db
+		.insert(personPhotos)
+		.values({
+			id: "demo",
+			consentId: "demo",
+			sha256: createHash("sha256").update(model).digest("hex"),
+		})
+		.onConflictDoNothing();
+	await cp("demo/results", join(storageDir, "results"), { recursive: true });
+	await db
+		.insert(tryOns)
+		.values(
+			rows.map((row) => ({
+				...row,
+				personPhotoId: "demo",
+				status: "success" as const,
+				resultPath: `results/${row.id}.jpg`,
+			})),
+		)
+		.onConflictDoNothing();
+	console.log(`Loaded ${rows.length} sample try-ons.`);
 }
 
 async function test(photos: string[], confirmed: boolean, only?: string) {
@@ -156,6 +204,7 @@ async function report() {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === "seed" && args[0]) await seed(args[0]);
+else if (command === "demo") await demo();
 else if (command === "report") await report();
 else if (command === "test" && args.some((a) => !a.startsWith("--"))) {
 	await test(
@@ -165,5 +214,5 @@ else if (command === "test" && args.some((a) => !a.startsWith("--"))) {
 	);
 } else
 	console.log(
-		"Usage: bun run garments seed <file.json> | test <photo.jpg>... [--yes] [--only=<garment-id>] | report",
+		"Usage: bun run garments seed <file.json> | demo | test <photo.jpg>... [--yes] [--only=<garment-id>] | report",
 	);
