@@ -1,23 +1,23 @@
 # HackTheFashion Global'26 submission kit
 
-Deadline: **1 Jan 2027, 3:30 am IST** (12 days from 20 Dec). The form promises the 100-credit key by email within 96 h of submitting it (form sent ~17 Dec 01:45 IST, so by ~21 Dec 01:45 IST).
+Deadline: **1 Jan 2027, 3:30 am IST**.
 
 ## Before submitting
 
 Items marked (you) need your accounts, real people or the live API.
 
-- [x] Clothsy API key in `apps/web/.env` (`CLOTHSY_MODE=live`). Free platform key: 4 credits left. The organisers' 100-credit key comes by email from the form (not arrived as of 20 Dec; search all mail for `clothsy`, `fabricvton`, `hackthefashion`).
+- [x] Clothsy API key: the organisers' 100-credit key arrived 21 Dec and is set in `apps/web/.env` and on Render.
 - [x] Vision key: Gemini (`VISION_MODE=live`, `gemini-3-flash-preview`).
 - [x] Garment test, live: all 8 garments on the sample model succeeded (13–55 s each). The sample-model flow is pre-rendered in the local database.
 - [x] All 8 renders checked by eye and marked `ok`.
 - [x] Fit report evaluation: one hem error (mid-calf vs just below the knee) fixed by defining hem landmarks; all 8 reports now match their images. Wrong-garment pairs are refused, and a colour-shifted render of the right garment gets "Don't judge the fit from this one".
 - [ ] (you) One real consenting adult for the video, with a signed release.
 - [ ] (you) If possible, one blind or low-vision tester. Their words in the description beat anything we write.
-- [x] Deployed on Fly.io: https://nyx-fitting-room.fly.dev. The sample model is pre-rendered there (8 try-ons). New try-ons are paused (credit floor 4 = the remaining balance) until the 100-credit hackathon key arrives; then run `fly secrets set CLOTHSY_API_KEY=<new key> CLOTHSY_CREDIT_FLOOR=30`. A scheduled job fills the last 6 sample fit reports after Gemini's daily quota resets and enables the fallback model.
+- [x] Deployed on Render's free plan: https://nyx-fitting-room.onrender.com. The 8 sample try-ons are built into the image. Credit floor 30, 3 new try-ons per visitor.
 - [x] Repo public with the MIT licence: https://github.com/Anurag-S1ngh/nyx (an invite to `hackthefashion@fabricvton.com` failed: not a GitHub account).
-- [ ] (you) Record the video (1–3 min, script below), upload to YouTube as public or unlisted, and paste the link.
-- [x] Screenshots in `docs/screenshots/`: `1`–`5` local, `6-live-catalog.jpg` and `7-live-tryon-report.jpg` from https://nyx-fitting-room.fly.dev (live Clothsy + Gemini).
-- Note: judging criteria are the **try-on result, latency and accuracy**. With 4 credits left judges can't run new try-ons until the 100-credit key lands.
+- [ ] (you) Record the video (1–3 min, script below), upload to YouTube as public (Devpost requires public), and paste the link.
+- [x] Screenshots in `docs/screenshots/`: `1`–`5` local, `6-live-catalog.jpg` and `7-live-tryon-report.jpg` from the deployed site (live Clothsy + Gemini).
+- Note: judging criteria are the **try-on result, latency and accuracy**.
 
 ## Devpost: project description
 
@@ -73,6 +73,7 @@ Notes: use the real consenting adult, not the synthetic model. No copyrighted mu
 
 ## Testing access for judges
 
-- URL: https://nyx-fitting-room.fly.dev
+- URL: https://nyx-fitting-room.onrender.com
+- Free hosting: if nobody has visited for 15 minutes, the first load can take a minute or two. After that it responds normally.
 - No login. Press Start, then "Try with a sample model" for a free, instant tour on pre-rendered try-ons, or use your own photo (counts against the per-visitor cap).
 - Best in Chrome or Edge (speech recognition). Safari and Firefox work with typed consent and questions.

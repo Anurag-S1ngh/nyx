@@ -86,9 +86,9 @@ bun run check         # Biome (formats in place)
 
 ## Deploy
 
-Nyx keeps SQLite, photos and results on disk, so it needs a host with a persistent volume (Fly.io, Railway, a VPS), not a serverless platform. The `Dockerfile` builds the app; mount a volume at `/data`. On start, `apps/web/start.sh` applies migrations, loads the catalog and serves on `$PORT`. Set the live-mode variables above as secrets.
+Nyx keeps SQLite, photos and results on disk, so it runs as one container, not on a serverless platform. The `Dockerfile` builds the app with its catalog and the finished sample-model try-ons (`apps/web/demo/`), so it works on a free host with no disk: visitors' photos and try-ons are lost on restart, the samples always come back. To keep visitor data, mount a volume at `/data`. Set the live-mode variables above as secrets.
 
-**Live:** https://nyx-fitting-room.fly.dev (Fly.io, Singapore; `fly.toml`). Redeploy with `fly deploy`. Secrets: `fly secrets set CLOTHSY_API_KEY=... VISION_API_KEY=...` and the modes above. The machine stops when idle, so the first visit after a while takes a few seconds.
+**Live:** https://nyx-fitting-room.onrender.com (Render free plan, Singapore). It sleeps after 15 minutes without visitors, so the first visit can take a minute or two.
 
 ## Project structure
 
