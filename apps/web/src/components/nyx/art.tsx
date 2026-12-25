@@ -120,7 +120,6 @@ export function ArtLeft({ className }: { className?: string }) {
 						d="M132 112c14 24 34 34 64 34s50-10 64-34l-18-4c-10 14-24 20-46 20s-36-6-46-20Z"
 						fill={DEEP}
 					/>
-					<rect x="150" y="196" width="92" height="92" rx="16" fill={DEEP} />
 					<Face x={196} y={234} s={1.05} />
 				</g>
 			</g>
