@@ -10,7 +10,7 @@ export default function Header() {
 	return (
 		<header className="bg-background sticky top-0 z-40">
 			<div className="mx-auto max-w-[1072px] px-6">
-				<div className="flex min-h-[72px] flex-wrap items-center gap-x-8 gap-y-1 border-b py-3 sm:min-h-24">
+				<div className="flex min-h-[72px] flex-wrap items-center gap-x-8 gap-y-1 py-3 sm:min-h-24">
 					{/* Plain links: a full load always leads back to the start of the page. */}
 					<a
 						href="/"
