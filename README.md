@@ -88,7 +88,7 @@ bun run check         # Biome (formats in place)
 
 Nyx keeps SQLite, photos and results on disk, so it runs as one container, not on a serverless platform. The `Dockerfile` builds the app with its catalog and the finished sample-model try-ons (`apps/web/demo/`), so it works on a free host with no disk: visitors' photos and try-ons are lost on restart, the samples always come back. To keep visitor data, mount a volume at `/data`. Set the live-mode variables above as secrets.
 
-**Live:** https://nyx-fitting-room.onrender.com (Render free plan, Singapore). It sleeps after 15 minutes without visitors, so the first visit can take a minute or two.
+**Live:** https://nyx-try-on.onrender.com. This static front page (branch `front-page`) never sleeps: it wakes the app and forwards to it. The app itself is at https://nyx-fitting-room.onrender.com (Render free plan, Singapore); it sleeps after 15 minutes without visitors, and opening it directly while it sleeps can show Render's 502 page.
 
 ## Project structure
 
