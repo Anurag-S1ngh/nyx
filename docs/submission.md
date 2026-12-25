@@ -16,7 +16,7 @@ Items marked (you) need your accounts, real people or the live API.
 - [x] Deployed on Render's free plan. **Link to share: https://nyx-try-on.onrender.com** (always up; wakes the app at https://nyx-fitting-room.onrender.com and forwards to it). The 8 sample try-ons are built into the image. Credit floor 30, 3 new try-ons per visitor.
 - [x] Repo public with the MIT licence: https://github.com/Anurag-S1ngh/nyx (an invite to `hackthefashion@fabricvton.com` failed: not a GitHub account).
 - [ ] (you) Record the video (1–3 min, script below), upload to YouTube as public (Devpost requires public), and paste the link.
-- [x] Screenshots in `docs/screenshots/`: `1`–`5` local, `6-live-catalog.jpg` and `7-live-tryon-report.jpg` from the deployed site (live Clothsy + Gemini).
+- [x] Screenshots in `docs/screenshots/`: `1`–`5`, all from the deployed site (live Clothsy + Gemini).
 - Note: judging criteria are the **try-on result, latency and accuracy**.
 
 ## Devpost: project description
