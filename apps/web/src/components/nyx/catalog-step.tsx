@@ -88,7 +88,15 @@ export function CatalogStep({
 						>
 							{/* biome-ignore lint/performance/noImgElement: small static catalog images */}
 							<img
-								src={g.imageUrl}
+								src={g.imageUrl.replace(
+									/^\/garments\/(.+)\.jpg$/,
+									"/garments/small/$1.webp",
+								)}
+								onError={(e) => {
+									// No small copy of this one: show the full photo.
+									if (e.currentTarget.getAttribute("src") !== g.imageUrl)
+										e.currentTarget.src = g.imageUrl;
+								}}
 								alt=""
 								className="mb-2 h-60 w-full rounded-xl bg-white object-contain p-4"
 								loading="lazy"

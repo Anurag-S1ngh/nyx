@@ -333,7 +333,7 @@ export function Welcome({
 								>
 									{/* biome-ignore lint/performance/noImgElement: small static catalog images */}
 									<img
-										src={`/garments/${id}.jpg`}
+										src={`/garments/small/${id}.webp`}
 										alt=""
 										loading="lazy"
 										className="size-14 rounded-xl bg-white object-contain"
@@ -358,7 +358,7 @@ export function Welcome({
 						<Phone>
 							{/* biome-ignore lint/performance/noImgElement: one static picture */}
 							<img
-								src="/home/try-on.jpg"
+								src="/home/try-on.webp"
 								alt=""
 								loading="lazy"
 								className="h-[228px] w-full object-cover object-top"
