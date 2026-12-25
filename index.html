@@ -24,7 +24,7 @@ a:focus-visible { outline: 3px solid #1668c7; outline-offset: 3px; }
 <svg viewBox="0 0 200 200" aria-hidden="true"><g class="moon"><path d="M74 158l-14 26M126 158l16 24" fill="none" stroke="#343433" stroke-width="13" stroke-linecap="round"/><path d="M60 184l-13 2M142 182l13 2" stroke="#45c77f" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="92" r="72" fill="#ffcf7a"/><circle cx="76" cy="50" r="9" fill="#f5b544" opacity=".55"/><circle cx="128" cy="136" r="12" fill="#f5b544" opacity=".55"/><path d="M28 96a72 72 0 0 1 144 0" fill="none" stroke="#343433" stroke-width="12"/><rect x="14" y="76" width="27" height="48" rx="13" fill="#ff5413"/><rect x="159" y="76" width="27" height="48" rx="13" fill="#ff5413"/><path d="M73 94q8 9 16 0M111 94q8 9 16 0M92 109q8 8 16 0" fill="none" stroke="#343433" stroke-width="5.500" stroke-linecap="round"/></g></svg>
 <h1>The fitting room you can hear.</h1>
 <p id="status" role="status">Nyx is waking up. This can take a minute or two. The page will open by itself.</p>
-<p><a href="https://nyx-fitting-room.onrender.com/">Open Nyx now</a></p>
+<p id="open"><a href="https://nyx-fitting-room.onrender.com/">Open Nyx now</a></p>
 <noscript><p>If you see an error, wait a minute and try the link again.</p></noscript>
 </main>
 <script>
@@ -32,6 +32,9 @@ a:focus-visible { outline: 3px solid #1668c7; outline-offset: 3px; }
 // it wakes. A real image only loads once the app itself is answering.
 const app = "https://nyx-fitting-room.onrender.com/";
 const status = document.getElementById("status");
+// Opening the app too early shows the host's error page, so offer the link only if waking is slow.
+const openLink = document.getElementById("open");
+openLink.hidden = true;
 const started = Date.now();
 let slow = false;
 function check() {
@@ -43,6 +46,7 @@ function check() {
     img.src = "";
     if (!slow && Date.now() - started > 180000) {
       slow = true;
+      openLink.hidden = false;
       status.textContent = "Nyx is taking longer than usual. Still trying. You can also use the link below.";
     }
     setTimeout(check, 3000);
