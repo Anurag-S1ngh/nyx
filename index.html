@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nyx tries clothes on a photo of you, then tells you how they fit, out loud.">
+<title>Nyx: the fitting room you can hear</title>
+<style>
+:root { color-scheme: dark light; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a0a0a; color: #fafafa; font: 1.125rem/1.6 system-ui, sans-serif; }
+main { max-width: 34rem; padding: 2rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #f5a524; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Nyx: the fitting room you can hear</h1>
+<p id="status" role="status">Nyx is waking up. This can take a minute or two. The page will open by itself.</p>
+<p><a href="https://nyx-fitting-room.onrender.com/">Open Nyx now</a></p>
+<noscript><p>If you see an error, wait a minute and try the link again.</p></noscript>
+</main>
+<script>
+// Nyx runs on a free host that sleeps when idle and shows an error page while
+// it wakes. A real image only loads once the app itself is answering.
+const app = "https://nyx-fitting-room.onrender.com/";
+const status = document.getElementById("status");
+const started = Date.now();
+let slow = false;
+function check() {
+  const img = new Image();
+  let done = false;
+  const retry = () => {
+    if (done) return;
+    done = true;
+    img.src = "";
+    if (!slow && Date.now() - started > 180000) {
+      slow = true;
+      status.textContent = "Nyx is taking longer than usual. Still trying. You can also use the link below.";
+    }
+    setTimeout(check, 3000);
+  };
+  const timer = setTimeout(retry, 60000);
+  img.onload = () => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    status.textContent = "Nyx is ready. Opening it now.";
+    location.replace(app);
+  };
+  img.onerror = () => { clearTimeout(timer); retry(); };
+  img.src = app + "garments/sage-linen-dress.jpg?wake=" + Date.now();
+}
+check();
+</script>
+</body>
+</html>
