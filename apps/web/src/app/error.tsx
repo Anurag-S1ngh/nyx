@@ -19,7 +19,9 @@ export default function ErrorPage({
 
 	return (
 		<section className="grid gap-4">
-			<h1 className="text-3xl font-semibold">Something went wrong</h1>
+			<h1 className="nyx-display text-4xl sm:text-[44px]">
+				Something went wrong
+			</h1>
 			<p>Something went wrong on our side. Your photo and try-ons are safe.</p>
 			<div>
 				<Button className="h-12 px-6 text-base" onClick={reset}>

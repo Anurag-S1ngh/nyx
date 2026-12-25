@@ -142,7 +142,7 @@ export function TryOnView({
 					id="tryon-heading"
 					ref={headingRef}
 					tabIndex={-1}
-					className="text-3xl font-semibold outline-none"
+					className="nyx-display text-4xl outline-none sm:text-[44px]"
 				>
 					{garment.title}
 				</h1>
@@ -207,20 +207,21 @@ export function TryOnView({
 			)}
 
 			{done && (
-				<figure className="grid gap-2">
-					{/* biome-ignore lint/performance/noImgElement: served byte-for-byte so the embedded AI label survives */}
-					<img
-						src={tryOn.resultUrl ?? undefined}
-						alt={`AI-generated preview of you wearing the ${garment.title}. The fit report below describes it.`}
-						className="mx-auto max-h-[70vh] rounded-lg"
-					/>
-					<figcaption className="text-base">
-						AI-generated try-on. The real fit may differ.
-					</figcaption>
-				</figure>
+				<div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+					<figure className="bg-card grid gap-3 rounded-xl p-6 lg:sticky lg:top-28">
+						{/* biome-ignore lint/performance/noImgElement: served byte-for-byte so the embedded AI label survives */}
+						<img
+							src={tryOn.resultUrl ?? undefined}
+							alt={`AI-generated preview of you wearing the ${garment.title}. The fit report describes it.`}
+							className="mx-auto max-h-[70vh] rounded-xl"
+						/>
+						<figcaption className="text-muted-foreground text-center text-[15px]">
+							AI-generated try-on. The real fit may differ.
+						</figcaption>
+					</figure>
+					<div className="grid gap-8">{children?.(tryOn)}</div>
+				</div>
 			)}
-
-			{done && children?.(tryOn)}
 		</section>
 	);
 }

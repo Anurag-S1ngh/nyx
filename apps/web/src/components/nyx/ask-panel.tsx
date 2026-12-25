@@ -57,7 +57,7 @@ export function AskPanel({ tryOnId }: { tryOnId: string }) {
 
 	return (
 		<section aria-labelledby="ask-heading" className="grid gap-4 border-t pt-6">
-			<h2 id="ask-heading" className="text-2xl font-semibold">
+			<h2 id="ask-heading" className="nyx-display text-[28px]">
 				Ask about it
 			</h2>
 			<p className="text-base">
@@ -101,7 +101,7 @@ export function AskPanel({ tryOnId }: { tryOnId: string }) {
 					onChange={(e) => setQuestion(e.target.value)}
 					maxLength={300}
 					autoComplete="off"
-					className="border-input h-12 min-w-0 flex-1 border bg-transparent px-3 text-base"
+					className="border-input h-12 min-w-0 flex-1 rounded-full border bg-transparent px-5 text-base"
 				/>
 				<Button
 					type="submit"
@@ -133,7 +133,10 @@ export function AskPanel({ tryOnId }: { tryOnId: string }) {
 			{log.length > 0 && (
 				<ol aria-label="Your questions and answers" className="grid gap-3">
 					{log.map((qa, i) => (
-						<li key={`${log.length - i}`} className="border-l-4 pl-3">
+						<li
+							key={`${log.length - i}`}
+							className="bg-card rounded-xl px-5 py-3.5"
+						>
 							<p className="font-medium">{qa.question}</p>
 							<p>{qa.answer}</p>
 						</li>

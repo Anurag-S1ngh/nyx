@@ -65,12 +65,15 @@ export function ConsentStep({ onConsented, onSample }: Props) {
 	}
 
 	return (
-		<section aria-labelledby="consent-heading" className="grid gap-6">
+		<section
+			aria-labelledby="consent-heading"
+			className="mx-auto grid max-w-xl gap-6 py-8"
+		>
 			<h1
 				id="consent-heading"
 				ref={headingRef}
 				tabIndex={-1}
-				className="text-3xl font-semibold outline-none"
+				className="nyx-display text-4xl outline-none sm:text-[44px]"
 			>
 				Before your photo
 			</h1>
@@ -79,13 +82,15 @@ export function ConsentStep({ onConsented, onSample }: Props) {
 				the sleeves end, where the hem lands, and where it's close or loose. It
 				also tells you when the picture can't be trusted.
 			</p>
-			<blockquote className="border-l-4 pl-4">{CONSENT_STATEMENT}</blockquote>
+			<blockquote className="bg-card rounded-xl p-6">
+				{CONSENT_STATEMENT}
+			</blockquote>
 
 			<div className="flex items-center gap-3">
 				<input
 					id={checkboxId}
 					type="checkbox"
-					className="size-6 accent-current"
+					className="size-6 shrink-0 accent-current"
 					checked={adult}
 					onChange={(e) => setAdult(e.target.checked)}
 				/>

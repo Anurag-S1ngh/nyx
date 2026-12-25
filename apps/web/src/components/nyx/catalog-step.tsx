@@ -60,7 +60,7 @@ export function CatalogStep({
 					id="catalog-heading"
 					ref={headingRef}
 					tabIndex={-1}
-					className="text-3xl font-semibold outline-none"
+					className="nyx-display text-4xl outline-none sm:text-[44px]"
 				>
 					Choose something to try on
 				</h1>
@@ -73,35 +73,42 @@ export function CatalogStep({
 				</Button>
 			</div>
 
-			{paused && <p className="border-l-4 border-amber-500 pl-3">{PAUSED}</p>}
+			{paused && <p className="bg-card rounded-xl p-5">{PAUSED}</p>}
 			{loading && <p>Loading the catalog…</p>}
 			{garments?.length === 0 && (
 				<p>Nothing is available to try on right now.</p>
 			)}
 
-			<ol className="grid gap-4 sm:grid-cols-2">
+			<ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
 				{garments?.map((g, i) => (
 					<li key={g.id}>
 						<article
 							aria-labelledby={`g-${g.id}`}
-							className="grid h-full gap-3 rounded-lg border p-4"
+							className="bg-card flex h-full flex-col gap-3 rounded-xl p-6"
 						>
 							{/* biome-ignore lint/performance/noImgElement: small static catalog images */}
 							<img
 								src={g.imageUrl}
 								alt=""
-								className="mx-auto h-48 object-contain"
+								className="mb-2 h-60 w-full rounded-xl bg-white object-contain p-4"
 								loading="lazy"
 							/>
-							<h2 id={`g-${g.id}`} className="text-xl font-semibold">
+							<h2
+								id={`g-${g.id}`}
+								className="text-[17px] font-semibold tracking-tight"
+							>
 								<span className="sr-only">{i + 1}. </span>
 								{g.title}
 							</h2>
-							<p className="text-base">
+							<p className="text-[15px] leading-[22px]">
 								{price(g)}
 								{g.fabric && <> · {g.fabric}</>}
 							</p>
-							{g.fitNotes && <p className="text-base">{g.fitNotes}</p>}
+							{g.fitNotes && (
+								<p className="text-muted-foreground pb-2 text-[15px] leading-[22px]">
+									{g.fitNotes}
+								</p>
+							)}
 							<Button
 								className="mt-auto h-12 px-6 text-base"
 								onClick={() => onTry(g)}

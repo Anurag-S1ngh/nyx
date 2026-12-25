@@ -1,6 +1,5 @@
 "use client";
 
-import { Button } from "@nyx/ui/components/button";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { AskPanel } from "@/components/nyx/ask-panel";
@@ -10,6 +9,7 @@ import { ComparePanel, type Tried } from "@/components/nyx/compare-panel";
 import { ConsentStep } from "@/components/nyx/consent-step";
 import { FitReport } from "@/components/nyx/fit-report";
 import { TryOnView } from "@/components/nyx/try-on-view";
+import { Welcome } from "@/components/nyx/welcome";
 import { errorInfo } from "@/lib/errors";
 import { say } from "@/lib/speech";
 import { client, orpc } from "@/utils/orpc";
@@ -39,6 +39,24 @@ export default function Home() {
 	const status = useQuery(orpc.clothsyStatus.queryOptions());
 
 	useEffect(() => setSession(readSession()), []);
+
+	// "How it works" lives on the welcome screen, so its link leads back there.
+	useEffect(() => {
+		const onHash = () => {
+			if (window.location.hash !== "#how") return;
+			setStep("welcome");
+			setTimeout(() => document.getElementById("how")?.scrollIntoView());
+		};
+		window.addEventListener("hashchange", onHash);
+		return () => window.removeEventListener("hashchange", onHash);
+	}, []);
+
+	// A new step starts at the top, not where the last one was scrolled to.
+	useEffect(() => {
+		if (step === "welcome") return;
+		window.history.replaceState(null, "", window.location.pathname);
+		window.scrollTo(0, 0);
+	}, [step]);
 
 	const save = (next: Session) => {
 		setSession(next);
@@ -88,28 +106,7 @@ export default function Home() {
 	};
 
 	if (step === "welcome") {
-		return (
-			<section aria-labelledby="welcome-heading" className="grid gap-6">
-				<h1 id="welcome-heading" className="text-4xl font-semibold">
-					The fitting room you can hear
-				</h1>
-				<p>
-					Nyx tries clothes on a photo of you, then describes how they fit, out
-					loud. It tells you where sleeves end, where the hem lands, where it's
-					close or loose, and when the picture can't be trusted.
-				</p>
-				<p>
-					Nyx talks. If you use a screen reader, turn <strong>Nyx voice</strong>{" "}
-					off at the top of the page, and your screen reader will read
-					everything instead.
-				</p>
-				<div>
-					<Button autoFocus className="h-14 px-8 text-lg" onClick={begin}>
-						Start
-					</Button>
-				</div>
-			</section>
-		);
+		return <Welcome onStart={begin} onSample={trySample} />;
 	}
 
 	if (step === "consent") {

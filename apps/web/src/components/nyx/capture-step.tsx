@@ -177,12 +177,15 @@ export function CaptureStep({ onPhoto, busy, error }: Props) {
 	}
 
 	return (
-		<section aria-labelledby="capture-heading" className="grid gap-6">
+		<section
+			aria-labelledby="capture-heading"
+			className="mx-auto grid max-w-xl gap-6 py-8"
+		>
 			<h1
 				id="capture-heading"
 				ref={headingRef}
 				tabIndex={-1}
-				className="text-3xl font-semibold outline-none"
+				className="nyx-display text-4xl outline-none sm:text-[44px]"
 			>
 				Your photo
 			</h1>
@@ -228,7 +231,7 @@ export function CaptureStep({ onPhoto, busy, error }: Props) {
 						muted
 						playsInline
 						aria-hidden
-						className="mx-auto max-h-[60vh] -scale-x-100 rounded-lg bg-black"
+						className="mx-auto max-h-[60vh] -scale-x-100 rounded-3xl bg-black"
 					/>
 					<p className="text-xl font-medium">{cue}</p>
 					<Button
@@ -247,7 +250,7 @@ export function CaptureStep({ onPhoto, busy, error }: Props) {
 					<img
 						src={photo.url}
 						alt="You, as you will appear in the try-on"
-						className="mx-auto max-h-[60vh] rounded-lg"
+						className="mx-auto max-h-[60vh] rounded-3xl"
 					/>
 					{photo.warning && <p className="font-medium">{photo.warning}</p>}
 					<div className="flex flex-wrap gap-3">

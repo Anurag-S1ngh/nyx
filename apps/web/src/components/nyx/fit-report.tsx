@@ -72,20 +72,18 @@ export function FitReport({
 	const r = report.data;
 	return (
 		<section aria-labelledby="fit-heading" className="grid gap-4">
-			<h2 id="fit-heading" className="text-2xl font-semibold">
+			<h2 id="fit-heading" className="nyx-display text-[28px]">
 				How it fits
 			</h2>
 			{r.source === "mock" && (
-				<p className="border-l-4 border-amber-500 pl-3 text-base">
-					{MOCK_NOTE}
-				</p>
+				<p className="bg-card rounded-xl p-4 text-base">{MOCK_NOTE}</p>
 			)}
 
 			{r.trust ? (
 				<>
-					<ul className="list-disc space-y-1 pl-6">
+					<ul className="grid gap-2">
 						{r.sentences.map((s) => (
-							<li key={s.aspect}>
+							<li key={s.aspect} className="bg-card rounded-xl px-5 py-3.5">
 								{s.text}
 								{s.confidence === "medium" && (
 									<span className="text-muted-foreground"> (less sure)</span>
@@ -101,7 +99,7 @@ export function FitReport({
 					</p>
 				</>
 			) : (
-				<div className="border-destructive grid gap-2 border-2 p-4">
+				<div className="border-destructive grid gap-2 rounded-xl border-2 p-5">
 					<p className="text-xl font-semibold">Don't trust this picture</p>
 					<p>{r.summary}</p>
 				</div>

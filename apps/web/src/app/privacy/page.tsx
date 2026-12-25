@@ -6,10 +6,12 @@ export const metadata: Metadata = { title: "Privacy: Nyx" };
 
 export default function Privacy() {
 	return (
-		<article className="grid gap-5">
-			<h1 className="text-3xl font-semibold">Your photo and your privacy</h1>
+		<article className="mx-auto grid max-w-2xl gap-5 py-8">
+			<h1 className="nyx-display text-4xl sm:text-[44px]">
+				Your photo and your privacy
+			</h1>
 
-			<h2 className="text-2xl font-semibold">What we do with your photo</h2>
+			<h2 className="nyx-display text-[28px]">What we do with your photo</h2>
 			<ul className="list-disc space-y-2 pl-6">
 				<li>
 					We only take a photo after you agree. We record when and how you
@@ -37,14 +39,14 @@ export default function Privacy() {
 				</li>
 			</ul>
 
-			<h2 className="text-2xl font-semibold">AI-made images</h2>
+			<h2 className="nyx-display text-[28px]">AI-made images</h2>
 			<p>
 				Every try-on is an AI-generated preview, and we say so on screen and out
 				loud. The file also carries a hidden label that marks it as AI-made. The
 				real fit, colour and drape may differ.
 			</p>
 
-			<h2 className="text-2xl font-semibold">Delete everything</h2>
+			<h2 className="nyx-display text-[28px]">Delete everything</h2>
 			<p>
 				This deletes your photo and every try-on made from it on this device's
 				session, and withdraws your agreement.

@@ -53,7 +53,7 @@ export function ComparePanel({
 			aria-labelledby="compare-heading"
 			className="grid gap-4 border-t pt-6"
 		>
-			<h2 id="compare-heading" className="text-2xl font-semibold">
+			<h2 id="compare-heading" className="nyx-display text-[28px]">
 				Compare with something you tried
 			</h2>
 			<ul className="flex flex-wrap gap-2">
@@ -73,7 +73,7 @@ export function ComparePanel({
 			{result && (
 				<div className="grid gap-4 sm:grid-cols-2">
 					{result.map((r) => (
-						<div key={r.title} className="border p-4">
+						<div key={r.title} className="bg-card rounded-xl p-5">
 							<h3 className="mb-2 text-xl font-semibold">{r.title}</h3>
 							<p>{r.summary}</p>
 						</div>

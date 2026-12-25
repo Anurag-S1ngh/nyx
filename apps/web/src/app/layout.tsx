@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Host_Grotesk, Inter } from "next/font/google";
 
 import "../index.css";
+import Footer from "@/components/footer";
 import Header from "@/components/header";
 import Providers from "@/components/providers";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
-});
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
+const display = Host_Grotesk({
+	variable: "--font-display",
 	subsets: ["latin"],
 });
 
@@ -27,10 +25,12 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" suppressHydrationWarning>
-			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-			>
+		<html
+			lang="en"
+			suppressHydrationWarning
+			className={`${inter.variable} ${display.variable}`}
+		>
+			<body className="overflow-x-clip antialiased">
 				<Providers>
 					<a
 						href="#main"
@@ -38,15 +38,16 @@ export default function RootLayout({
 					>
 						Skip to content
 					</a>
-					<div className="grid min-h-svh grid-rows-[auto_1fr]">
+					<div className="grid min-h-svh grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr_auto]">
 						<Header />
 						<main
 							id="main"
 							tabIndex={-1}
-							className="mx-auto w-full max-w-3xl px-4 py-8 text-lg outline-none"
+							className="mx-auto w-full max-w-[1072px] px-6 py-10 text-[17px] leading-[26px] outline-none"
 						>
 							{children}
 						</main>
+						<Footer />
 					</div>
 					{/* Spoken messages land here when "Nyx voice" is off. */}
 					<div

@@ -10,8 +10,7 @@ export function VoiceToggle() {
 	const on = useSyncExternalStore(subscribeVoice, voiceEnabled, () => true);
 	return (
 		<Button
-			variant="outline"
-			className="h-11 gap-2 px-3 text-sm"
+			className="h-9 gap-2 px-3.5 text-[15px]"
 			aria-pressed={on}
 			onClick={() => setVoiceEnabled(!on)}
 			title="Turn off if you use a screen reader, so it reads everything instead"
